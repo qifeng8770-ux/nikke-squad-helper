@@ -26,7 +26,7 @@ const SAFE_GALLERY_FILE_RE = /^[a-zA-Z0-9._-]+\.(png|jpg|jpeg|webp)$/;
 const UPSTREAM_TIMEOUT_MS = 20_000;
 const QUEUE_TIMEOUT_MS = 15_000;
 const MAX_FILE_BYTES = 25 * 1024 * 1024; // 25MB
-const MAX_UPSTREAM_FETCH = 2;
+const MAX_UPSTREAM_FETCH = 4;
 const MAX_UPSTREAM_QUEUE = 32;
 const NEGATIVE_CACHE_TTL_MS = 60_000;
 const NEGATIVE_CACHE_MAX_ENTRIES = 512;
@@ -985,6 +985,66 @@ export function createAssetProxyRouter(options = {}) {
       }
 
       const targetPath = assertInsideDir(cacheDir, path.join(cacheDir, 'l2d', id, pose, file));
+      const acceptHeader = String(req.headers.accept || '').toLowerCase();
+      const wantsWebpTexture = ext === '.png' && acceptHeader.includes('image/webp');
+
+      // 现代浏览器加载 Spine 2048×2048 贴图时自动转同尺寸透明 WebP（体积缩减 ~75%，0 UV 偏移，适配 5Mbps 出口）
+      if (wantsWebpTexture) {
+        const webpPath = assertInsideDir(cacheDir, `${targetPath}.webp`);
+        if (!fs.existsSync(webpPath)) {
+          const webpKey = `l2d-webp:${id}:${pose}:${file}`;
+          if (isNegativelyCached(`l2d:${id}:${pose}:${file}`)) {
+            throw Object.assign(new Error('上游资源暂不可用（负缓存命中）'), {
+              status: 404,
+              code: 'ASSET_UNAVAILABLE',
+            });
+          }
+          await runSingleflight(
+            webpKey,
+            async (sharedSignal) => {
+              if (fs.existsSync(webpPath)) return webpPath;
+              const srcTmp = fs.existsSync(targetPath) ? null : makeTmpPath(webpPath, 'srcpng');
+              const webpTmp = makeTmpPath(webpPath, 'webp');
+              try {
+                const sourceInput = srcTmp
+                  ? (await downloadUpstreamToFile(`l2d/${dbId}/${posePrefix}${file}`, srcTmp, sharedSignal), srcTmp)
+                  : targetPath;
+                await sharpGate.run(async () => {
+                  await sharp(sourceInput, { failOn: 'none', limitInputPixels: SHARP_MAX_INPUT_PIXELS })
+                    .webp({ quality: 84, alphaQuality: 96 })
+                    .toFile(webpTmp);
+                });
+                fs.renameSync(webpTmp, webpPath);
+                negativeCache.delete(`l2d:${id}:${pose}:${file}`);
+                scheduleLruEviction();
+                return webpPath;
+              } catch (err) {
+                if (err?.status === 404) {
+                  markNegativeCache(`l2d:${id}:${pose}:${file}`);
+                }
+                throw err;
+              } finally {
+                for (const p of [srcTmp, webpTmp]) {
+                  if (!p) continue;
+                  try {
+                    if (fs.existsSync(p)) fs.unlinkSync(p);
+                  } catch {
+                    // ignore
+                  }
+                }
+              }
+            },
+            reqAbort.signal,
+          );
+        }
+        if (res.writableEnded || reqAbort.signal.aborted) return;
+        return streamCachedFile(res, webpPath, {
+          contentType: 'image/webp',
+          cacheControl: 'public, max-age=604800, immutable',
+          extraHeaders: { Vary: 'Accept' },
+        });
+      }
+
       await ensureRawCachedFile(
         `l2d:${id}:${pose}:${file}`,
         `l2d/${dbId}/${posePrefix}${file}`,
@@ -995,6 +1055,7 @@ export function createAssetProxyRouter(options = {}) {
       return streamCachedFile(res, targetPath, {
         contentType: getContentTypeByExt(file),
         cacheControl: 'public, max-age=604800, immutable',
+        extraHeaders: ext === '.png' ? { Vary: 'Accept' } : {},
       });
     } catch (err) {
       if (res.writableEnded || reqAbort.signal.aborted) return;

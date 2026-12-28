@@ -259,6 +259,19 @@ test('asset-proxy: L2D 元数据精准区分 4.1/4.0、支持多贴图透传、�
     const tex2Res = await fetch(`${srv.baseUrl}/api/assets/l2d/red-hood/idle/c470_00_2.png`);
     assert.equal(tex2Res.status, 200);
     assert.equal(tex2Res.headers.get('content-type'), 'image/png');
+    assert.equal(tex2Res.headers.get('vary'), 'Accept');
+
+    // 支持 WebP 的现代浏览器请求 L2D .png 贴图自动透明转码为同尺寸 WebP（带 Vary: Accept）
+    const tex2WebpRes = await fetch(`${srv.baseUrl}/api/assets/l2d/red-hood/idle/c470_00_2.png`, {
+      headers: { Accept: 'image/avif,image/webp,image/png,*/*' },
+    });
+    assert.equal(tex2WebpRes.status, 200);
+    assert.equal(tex2WebpRes.headers.get('content-type'), 'image/webp');
+    assert.equal(tex2WebpRes.headers.get('vary'), 'Accept');
+    const tex2WebpMeta = await sharp(Buffer.from(await tex2WebpRes.arrayBuffer())).metadata();
+    assert.equal(tex2WebpMeta.format, 'webp');
+    assert.equal(tex2WebpMeta.width, 64);
+    assert.equal(tex2WebpMeta.height, 64);
 
     // 不属于该角色的 .skel / .atlas 以及不在 atlas 清单内的 .png 必须严格拦截 404
     const wrongSkel = await fetch(`${srv.baseUrl}/api/assets/l2d/red-hood/idle/c999_00.skel`);
