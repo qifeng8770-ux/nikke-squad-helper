@@ -460,36 +460,26 @@ export function resolveProviderConfig(options = {}) {
 }
 
 /**
- * 构造带有当前服务器标准角色名白名单与多特征（含 weapon）提取要求的识图 Prompt。
+ * 构造紧凑高精度识图 Prompt：
+ * - 适配 glm-4v-flash 的 1024 output token 硬上限：要求单行紧凑 JSON 且省略 null/0/false 字段，单卡仅 ~20 tokens（单片可稳装 30+ 角色不截断）；
+ * - 不灌入上百名全量名单，避免轻量视觉模型照抄白名单产生幻觉并显著降低首字延迟（名称消歧与纠错由本地 name-matcher 权威完成）。
  */
-export function buildVisionPrompt(server = 'cn', options = {}) {
-  const roster = Array.isArray(options)
-    ? options
-    : Array.isArray(options?.rosterOverride) && options.rosterOverride.length > 0
-      ? options.rosterOverride
-      : getRosterForServer(server);
-  const nameList = roster
-    .map((n) => (server === 'global' && n.nameGlobal ? `${n.nameCn}(${n.nameGlobal})` : n.nameCn))
-    .join('、');
-
+export function buildVisionPrompt(server = 'cn', _options = {}) {
   const serverTitle = server === 'global' ? '国际服（NIKKE）' : '国服（胜利女神：新的希望）';
 
   return [
-    `你是《胜利女神：妮姬》${serverTitle}角色 Box 截图识别专家。`,
-    '请仔细识别这张游戏角色列表截图中出现的每一位妮姬头像卡片，除角色名称外，请同时提取卡片左上角/角标可见的多维视觉特征用于高精度交叉消歧：',
-    '- rawName：卡片底部显示的角色名（即使被截断也如实输出）；',
-    '- burst：卡片左上角爆裂阶段图标，取整数 1、2、3（罗马数字 I/II/III），看不清填 null；',
-    '- element：卡片左上角属性图标，取值 "fire"(燃烧/红火)、"water"(水冷/蓝水)、"wind"(风压/绿风)、"electric"(电击/紫电)、"iron"(铁甲/黄铁)，看不清填 null；',
-    '- weapon：卡片左上角武器类型图标，取值 "AR"、"SMG"、"SG"、"SR"、"RL"、"MG" 或 null；',
-    '- limitBreak：突破星级/核心总档位整数 0~10（0~3星填0~3，核心强化+1~+7填4~10），看不清填 null；',
-    '- core：独立核心强化等级整数 1~7（如显示 +7/MAX 则填 7，无核心强化填 0 或 null）；',
-    '- hasTreasure：卡片是否显示珍藏品/收藏品已解锁星标（true/false，不确定填 null）；',
-    '- level：角色等级整数，看不清填 null。',
-    '重要要求：',
-    '1. 仅输出严格 JSON 数组，不要输出任何解释文字、前后缀或 Markdown 标题。',
-    '2. 格式必须为：[{"rawName":"角色名","burst":1,"element":"iron","weapon":"SMG","limitBreak":3,"core":0,"hasTreasure":false,"level":200}]；若画面中没有任何角色，返回 []。',
-    '3. 务必区分同名异格与普通 SR（如：红莲[电击] vs 红莲：暗影[风压]、白雪公主 vs 白雪公主：纯真年代、拉毗 vs 拉毗：小红帽、樱花[B1燃烧] vs 樱花：夏日绽放[B3风压]、阿妮斯 vs 阿妮斯：闪耀夏日）。',
-    `4. 当前${serverTitle}标准角色名参考白名单：${nameList}`,
+    `识别这张《胜利女神：妮姬》${serverTitle}角色列表截图中真实出现的每一位妮姬卡片。`,
+    '严禁猜测或编造未在图中出现的角色；若图中没有任何角色卡片，直接输出 []。',
+    '输出要求：仅输出单行紧凑 JSON 数组，禁止换行缩进、禁止 Markdown 代码块、禁止任何解释文字。',
+    '示例：[{"rawName":"红莲：暗影","burst":3,"element":"wind","weapon":"RL","limitBreak":3,"core":2,"hasTreasure":true}]',
+    '字段规范（看不清或无该标识的字段直接省略不写，绝不输出 null、0 或 false）：',
+    '- rawName：卡片底部文字原样抄录（被截断也如实抄录）；',
+    '- burst：左上角爆裂阶段 1/2/3；',
+    '- element：fire/water/wind/electric/iron；',
+    '- weapon：AR/SMG/SG/SR/RL/MG；',
+    '- limitBreak：可见突破星级 1~3 或总档位 4~10；core：可见核心强化 1~7；',
+    '- hasTreasure：仅在明确看到珍藏品星标时输出 true。',
+    '请从上到下、从左到右逐个输出图中所有完整或半截角色卡，不要遗漏底部行；同名异格请尽量提取 burst/element/weapon 以便区分。',
   ].join('\n');
 }
 
@@ -601,7 +591,7 @@ function normalizeExtractedItem(item) {
   if (!item || typeof item !== 'object') return null;
 
   const rawName = String(
-    item.rawName ?? item.name ?? item.nikke ?? item.character ?? item.nameCn ?? '',
+    item.rawName ?? item.n ?? item.name ?? item.nikke ?? item.character ?? item.nameCn ?? '',
   ).trim();
   if (!rawName) return null;
 
@@ -613,12 +603,12 @@ function normalizeExtractedItem(item) {
 
   return {
     rawName,
-    burst: normalizeBurstField(item.burst ?? item.burstStage),
-    element: normalizeElementField(item.element ?? item.code),
-    weapon: normalizeWeaponField(item.weapon),
+    burst: normalizeBurstField(item.burst ?? item.b ?? item.burstStage),
+    element: normalizeElementField(item.element ?? item.e ?? item.code),
+    weapon: normalizeWeaponField(item.weapon ?? item.w),
     level: parseLevel(item.level ?? item.lv),
     limitBreak: resolveCombinedLimitBreak(item),
-    hasTreasure: normalizeHasTreasureField(item.hasTreasure ?? item.treasure ?? item.favoriteItem),
+    hasTreasure: normalizeHasTreasureField(item.hasTreasure ?? item.t ?? item.treasure ?? item.favoriteItem),
   };
 }
 
@@ -680,7 +670,7 @@ export function extractNikkeJsonDetailed(text) {
   }
 
   const recovered = [];
-  const objRegex = /\{[^{}]*"(?:rawName|name|nikke|character|nameCn)"[^{}]*\}/g;
+  const objRegex = /\{[^{}]*"(?:rawName|n|name|nikke|character|nameCn)"[^{}]*\}/g;
   let objMatch;
   while ((objMatch = objRegex.exec(trimmed)) !== null) {
     try {
@@ -918,9 +908,12 @@ async function invokeVisionOnce({
 
   if (SUPPORTED_PROVIDERS.includes(config.provider)) {
     const endpoint = resolveOpenAiEndpoint(config.baseUrl);
+    const maxTokens =
+      config.provider === 'zhipu' && /4v-flash/i.test(String(config.model || '')) ? 1024 : 2048;
     const bodyJson = JSON.stringify({
       model: config.model,
       temperature: 0.1,
+      max_tokens: maxTokens,
       messages: [
         {
           role: 'user',

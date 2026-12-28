@@ -586,6 +586,12 @@ export function createApp(options = {}) {
       const matchResult = matchNikkeNames(allRawItems, server, { roster: allLiveRoster });
       const elapsedMs = Date.now() - startedAt;
 
+      console.log(
+        `[recognize] server=${server} acc=${accuracy} imgs=${files.length} slices=${totalSliceCount} failed=${totalFailedSlices} raw=${allRawItems.length} matched=${matchResult.matched.length} unmatched=${matchResult.unmatched.length} model=${resolvedModel} ms=${elapsedMs}${
+          allSliceWarnings.length > 0 ? ` warn="${allSliceWarnings[0].slice(0, 80)}"` : ''
+        }`,
+      );
+
       return res.json({
         ok: true,
         provider: resolvedProvider,
