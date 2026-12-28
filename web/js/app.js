@@ -43,7 +43,7 @@ const STORAGE_KEYS = {
 
 const MAX_UPLOAD_FILES = 20;
 const MAX_SINGLE_FILE_BYTES = 12 * 1024 * 1024;
-const BATCH_SIZE = 3;
+const BATCH_SIZE = 2;
 
 const MODE_LABELS = {
   campaign: '主线推图',

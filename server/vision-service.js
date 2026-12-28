@@ -19,6 +19,38 @@ const roundRobinCursor = new Map();
 // 进程级全局并发信号量池（按 provider + limit 隔离）
 const providerSemaphores = new Map();
 
+// 主模型过载/不可用后的短期熔断冷却（仅对存在 fallbackModel 的默认生产请求生效）
+const MODEL_FALLBACK_COOLDOWN_MS = 5 * 60 * 1000;
+const modelFallbackCooldown = new Map();
+
+function getModelCooldownKey(config) {
+  return `${config?.provider || ''}:${config?.model || ''}`;
+}
+
+function isPrimaryModelCooledDown(config, fetchImpl) {
+  if (fetchImpl !== globalThis.fetch) return false;
+  if (!config?.fallbackModel || config.fallbackModel === config.model) return false;
+  const key = getModelCooldownKey(config);
+  const until = modelFallbackCooldown.get(key);
+  if (!until) return false;
+  if (Date.now() >= until) {
+    modelFallbackCooldown.delete(key);
+    return false;
+  }
+  return true;
+}
+
+function markPrimaryModelCooldown(config, fetchImpl) {
+  if (fetchImpl !== globalThis.fetch) return;
+  if (!config?.fallbackModel || config.fallbackModel === config.model) return;
+  const key = getModelCooldownKey(config);
+  if (modelFallbackCooldown.size >= 64) {
+    const oldest = modelFallbackCooldown.keys().next().value;
+    if (oldest !== undefined) modelFallbackCooldown.delete(oldest);
+  }
+  modelFallbackCooldown.set(key, Date.now() + MODEL_FALLBACK_COOLDOWN_MS);
+}
+
 /**
  * 轻量异步并发信号量（进程级全局闸门）。
  */
@@ -689,7 +721,7 @@ function shouldFallbackModel(err, config) {
   if (!config?.fallbackModel || config.fallbackModel === config.model) return false;
   if (!err) return false;
   if (err.code === 'INVALID_API_KEY' || err.status === 401 || err.status === 403) return false;
-  if (err.status === 400 || err.status === 404) return true;
+  if (err.status === 400 || err.status === 404 || err.status === 429 || err.status >= 500) return true;
   return /model|模型|不存在|not found|unsupported|invalid/i.test(String(err.message || ''));
 }
 
@@ -960,6 +992,27 @@ async function callSingleSliceVision({
 }) {
   const gate = semaphore || getProviderSemaphore(config.provider, env);
   return gate.run(async () => {
+    const hasFallback = Boolean(config?.fallbackModel && config.fallbackModel !== config.model);
+    // 若高精度主模型近期刚返回过载/不可用，5 分钟内直接走备用模型避免每切片白等
+    if (hasFallback && isPrimaryModelCooledDown(config, fetchImpl)) {
+      const fallbackCfg = { ...config, model: config.fallbackModel, fallbackModel: null };
+      const { items, parseValid } = await invokeVisionOnce({
+        slice,
+        prompt,
+        config: fallbackCfg,
+        fetchImpl,
+        timeoutMs,
+        retryBaseMs,
+        retry429DelaysMs,
+      });
+      return {
+        items,
+        parseValid,
+        usedModel: fallbackCfg.model,
+        usedProvider: fallbackCfg.provider,
+      };
+    }
+
     try {
       const { items, parseValid } = await invokeVisionOnce({
         slice,
@@ -968,11 +1021,15 @@ async function callSingleSliceVision({
         fetchImpl,
         timeoutMs,
         retryBaseMs,
-        retry429DelaysMs,
+        // 有备用模型时遇到 429 不在过载主模型上苦等重试，立刻快速切换至备用模型
+        retry429DelaysMs: hasFallback ? [] : retry429DelaysMs,
       });
       return { items, parseValid, usedModel: config.model, usedProvider: config.provider };
     } catch (err) {
       if (shouldFallbackModel(err, config)) {
+        if (err.status === 429 || err.status >= 500 || err.status === 404) {
+          markPrimaryModelCooldown(config, fetchImpl);
+        }
         const fallbackCfg = { ...config, model: config.fallbackModel, fallbackModel: null };
         const { items, parseValid } = await invokeVisionOnce({
           slice,

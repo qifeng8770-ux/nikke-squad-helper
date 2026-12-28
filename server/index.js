@@ -732,6 +732,14 @@ export function createApp(options = {}) {
       });
     }
 
+    if (/unexpected end of form|request aborted/i.test(String(err?.message || ''))) {
+      return res.status(400).json({
+        ok: false,
+        code: 'UPLOAD_ABORTED',
+        message: '图片上传中途断开，请重试。',
+      });
+    }
+
     const status = Number.isInteger(err?.status) && err.status >= 400 && err.status < 600 ? err.status : 500;
     const code = err?.code || (status >= 500 ? 'INTERNAL_ERROR' : 'BAD_REQUEST');
     const SAFE_UPSTREAM_CODES = new Set([
@@ -748,7 +756,11 @@ export function createApp(options = {}) {
         : String(err?.message || '请求参数有误。');
 
     if (status >= 500) {
-      console.error(`[server] ${req.method} ${req.path} -> ${status} ${code}`);
+      const sanitizedDetail = String(err?.message || '')
+        .replace(/key=[^&\s"']+/gi, 'key=***')
+        .replace(/Bearer\s+[A-Za-z0-9._-]+/gi, 'Bearer ***')
+        .slice(0, 180);
+      console.error(`[server] ${req.method} ${req.path} -> ${status} ${code} (${err?.name || 'Error'}: ${sanitizedDetail})`);
     }
 
     return res.status(status).json({
