@@ -905,7 +905,7 @@ export function createAssetProxyRouter(options = {}) {
       const headBuf = readFirstBytes(skelCachePath, 96);
       const spineVersion = detectSpineVersionFromBuffer(headBuf);
 
-      res.setHeader('Cache-Control', 'public, max-age=3600');
+      res.setHeader('Cache-Control', 'no-cache');
       return res.json({
         ok: true,
         id,
@@ -913,8 +913,8 @@ export function createAssetProxyRouter(options = {}) {
         pose,
         available: true,
         spineVersion,
-        skelUrl: `/api/assets/l2d/${encodeURIComponent(id)}/${pose}/${encodeURIComponent(skelFile)}`,
-        atlasUrl: `/api/assets/l2d/${encodeURIComponent(id)}/${pose}/${encodeURIComponent(atlasFile)}`,
+        skelUrl: `/api/assets/l2d/${encodeURIComponent(id)}/${pose}/pma/${encodeURIComponent(skelFile)}`,
+        atlasUrl: `/api/assets/l2d/${encodeURIComponent(id)}/${pose}/pma/${encodeURIComponent(atlasFile)}`,
       });
     } catch (err) {
       if (res.writableEnded || reqAbort.signal.aborted) return;
@@ -933,8 +933,8 @@ export function createAssetProxyRouter(options = {}) {
     }
   });
 
-  // 4. GET /api/assets/l2d/:id/:pose/:file — 流式缓存代理预期 .skel / .atlas 与已解析 atlas 白名单内 .png 贴图
-  router.get('/l2d/:id/:pose/:file', async (req, res) => {
+  // 4. GET /api/assets/l2d/:id/:pose(/pma)?/:file — 原样流式缓存代理 .skel / .atlas 与 atlas 白名单内原始 PMA .png 贴图
+  const handleL2dAsset = async (req, res) => {
     const { id, pose, file } = req.params;
     if (!VALID_POSES.has(pose)) {
       return res.status(400).json({
@@ -985,66 +985,6 @@ export function createAssetProxyRouter(options = {}) {
       }
 
       const targetPath = assertInsideDir(cacheDir, path.join(cacheDir, 'l2d', id, pose, file));
-      const acceptHeader = String(req.headers.accept || '').toLowerCase();
-      const wantsWebpTexture = ext === '.png' && acceptHeader.includes('image/webp');
-
-      // 现代浏览器加载 Spine 2048×2048 贴图时自动转同尺寸透明 WebP（体积缩减 ~75%，0 UV 偏移，适配 5Mbps 出口）
-      if (wantsWebpTexture) {
-        const webpPath = assertInsideDir(cacheDir, `${targetPath}.webp`);
-        if (!fs.existsSync(webpPath)) {
-          const webpKey = `l2d-webp:${id}:${pose}:${file}`;
-          if (isNegativelyCached(`l2d:${id}:${pose}:${file}`)) {
-            throw Object.assign(new Error('上游资源暂不可用（负缓存命中）'), {
-              status: 404,
-              code: 'ASSET_UNAVAILABLE',
-            });
-          }
-          await runSingleflight(
-            webpKey,
-            async (sharedSignal) => {
-              if (fs.existsSync(webpPath)) return webpPath;
-              const srcTmp = fs.existsSync(targetPath) ? null : makeTmpPath(webpPath, 'srcpng');
-              const webpTmp = makeTmpPath(webpPath, 'webp');
-              try {
-                const sourceInput = srcTmp
-                  ? (await downloadUpstreamToFile(`l2d/${dbId}/${posePrefix}${file}`, srcTmp, sharedSignal), srcTmp)
-                  : targetPath;
-                await sharpGate.run(async () => {
-                  await sharp(sourceInput, { failOn: 'none', limitInputPixels: SHARP_MAX_INPUT_PIXELS })
-                    .webp({ quality: 84, alphaQuality: 96 })
-                    .toFile(webpTmp);
-                });
-                fs.renameSync(webpTmp, webpPath);
-                negativeCache.delete(`l2d:${id}:${pose}:${file}`);
-                scheduleLruEviction();
-                return webpPath;
-              } catch (err) {
-                if (err?.status === 404) {
-                  markNegativeCache(`l2d:${id}:${pose}:${file}`);
-                }
-                throw err;
-              } finally {
-                for (const p of [srcTmp, webpTmp]) {
-                  if (!p) continue;
-                  try {
-                    if (fs.existsSync(p)) fs.unlinkSync(p);
-                  } catch {
-                    // ignore
-                  }
-                }
-              }
-            },
-            reqAbort.signal,
-          );
-        }
-        if (res.writableEnded || reqAbort.signal.aborted) return;
-        return streamCachedFile(res, webpPath, {
-          contentType: 'image/webp',
-          cacheControl: 'public, max-age=604800, immutable',
-          extraHeaders: { Vary: 'Accept' },
-        });
-      }
-
       await ensureRawCachedFile(
         `l2d:${id}:${pose}:${file}`,
         `l2d/${dbId}/${posePrefix}${file}`,
@@ -1055,7 +995,6 @@ export function createAssetProxyRouter(options = {}) {
       return streamCachedFile(res, targetPath, {
         contentType: getContentTypeByExt(file),
         cacheControl: 'public, max-age=604800, immutable',
-        extraHeaders: ext === '.png' ? { Vary: 'Accept' } : {},
       });
     } catch (err) {
       if (res.writableEnded || reqAbort.signal.aborted) return;
@@ -1070,7 +1009,9 @@ export function createAssetProxyRouter(options = {}) {
     } finally {
       reqAbort.dispose();
     }
-  });
+  };
+  router.get('/l2d/:id/:pose/pma/:file', handleL2dAsset);
+  router.get('/l2d/:id/:pose/:file', handleL2dAsset);
 
   // 5. GET /api/assets/gallery/:folder/:file — 白名单官方剧情 CG 原图与 ?thumb=1 缩略图
   router.get('/gallery/:folder/:file', async (req, res) => {

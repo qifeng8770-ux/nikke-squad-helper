@@ -244,10 +244,10 @@ test('asset-proxy: L2D 元数据精准区分 4.1/4.0、支持多贴图透传、�
     assert.equal(m41.ok, true);
     assert.equal(m41.available, true);
     assert.equal(m41.spineVersion, '4.1');
-    assert.equal(m41.skelUrl, '/api/assets/l2d/red-hood/idle/c470_00.skel');
-    assert.equal(m41.atlasUrl, '/api/assets/l2d/red-hood/idle/c470_00.atlas');
+    assert.equal(m41.skelUrl, '/api/assets/l2d/red-hood/idle/pma/c470_00.skel');
+    assert.equal(m41.atlasUrl, '/api/assets/l2d/red-hood/idle/pma/c470_00.atlas');
 
-    // 拉取 .skel / .atlas / 第二张贴图 _2.png
+    // 拉取 .skel / .atlas / 第二张原始 PMA 贴图 _2.png（绝不转有损 WebP 破坏预乘透明边缘）
     const skelRes = await fetch(`${srv.baseUrl}${m41.skelUrl}`);
     assert.equal(skelRes.status, 200);
     assert.equal(skelRes.headers.get('content-type'), 'application/octet-stream');
@@ -256,22 +256,11 @@ test('asset-proxy: L2D 元数据精准区分 4.1/4.0、支持多贴图透传、�
     assert.equal(atlasRes.status, 200);
     assert.match(atlasRes.headers.get('content-type') || '', /text\/plain/);
 
-    const tex2Res = await fetch(`${srv.baseUrl}/api/assets/l2d/red-hood/idle/c470_00_2.png`);
-    assert.equal(tex2Res.status, 200);
-    assert.equal(tex2Res.headers.get('content-type'), 'image/png');
-    assert.equal(tex2Res.headers.get('vary'), 'Accept');
-
-    // 支持 WebP 的现代浏览器请求 L2D .png 贴图自动透明转码为同尺寸 WebP（带 Vary: Accept）
-    const tex2WebpRes = await fetch(`${srv.baseUrl}/api/assets/l2d/red-hood/idle/c470_00_2.png`, {
+    const tex2Res = await fetch(`${srv.baseUrl}/api/assets/l2d/red-hood/idle/pma/c470_00_2.png`, {
       headers: { Accept: 'image/avif,image/webp,image/png,*/*' },
     });
-    assert.equal(tex2WebpRes.status, 200);
-    assert.equal(tex2WebpRes.headers.get('content-type'), 'image/webp');
-    assert.equal(tex2WebpRes.headers.get('vary'), 'Accept');
-    const tex2WebpMeta = await sharp(Buffer.from(await tex2WebpRes.arrayBuffer())).metadata();
-    assert.equal(tex2WebpMeta.format, 'webp');
-    assert.equal(tex2WebpMeta.width, 64);
-    assert.equal(tex2WebpMeta.height, 64);
+    assert.equal(tex2Res.status, 200);
+    assert.equal(tex2Res.headers.get('content-type'), 'image/png');
 
     // 不属于该角色的 .skel / .atlas 以及不在 atlas 清单内的 .png 必须严格拦截 404
     const wrongSkel = await fetch(`${srv.baseUrl}/api/assets/l2d/red-hood/idle/c999_00.skel`);
@@ -287,7 +276,7 @@ test('asset-proxy: L2D 元数据精准区分 4.1/4.0、支持多贴图透传、�
     const m40 = await (await fetch(`${srv.baseUrl}/api/assets/l2d-meta/liter/aim`)).json();
     assert.equal(m40.available, true);
     assert.equal(m40.spineVersion, '4.0');
-    assert.equal(m40.skelUrl, '/api/assets/l2d/liter/aim/c070_aim_00.skel');
+    assert.equal(m40.skelUrl, '/api/assets/l2d/liter/aim/pma/c070_aim_00.skel');
 
     // 3. 不存在的 cover 姿态返回 available:false（HTTP 200，绝不 500）
     const missingRes = await fetch(`${srv.baseUrl}/api/assets/l2d-meta/liter/cover`);

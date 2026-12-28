@@ -199,7 +199,7 @@ async function visualJson(path, signal) {
 
 export const visualIndex = () => visualJson('visual-index');
 export const poseMeta = (id, pose, signal) =>
-  visualJson('l2d-meta/' + encodeURIComponent(id) + '/' + pose, signal);
+  visualJson('l2d-meta/' + encodeURIComponent(id) + '/' + pose + '?v=pma', signal);
 export const fullBody = id => '/api/assets/fb/' + encodeURIComponent(id) + '?v=2';
 export const galleryImage = ({folder, file}, thumb = false) =>
   '/api/assets/gallery/' + encodeURIComponent(folder) + '/' + encodeURIComponent(file) + (thumb ? '?thumb=1' : '');
