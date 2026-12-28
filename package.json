@@ -1,0 +1,23 @@
+{
+  "name": "nikke-squad-helper",
+  "version": "1.0.0",
+  "description": "胜利女神双服（国服·新的希望 / 国际服）截图识图与全玩法配队助手",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test tests/engine.test.mjs tests/server.test.mjs",
+    "test:engine": "node --test tests/engine.test.mjs",
+    "test:server": "node --test tests/server.test.mjs",
+    "sync:roster": "node scripts/sync-roster-data.mjs --dry-run"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^2.0.0",
+    "sharp": "^0.34.1"
+  }
+}

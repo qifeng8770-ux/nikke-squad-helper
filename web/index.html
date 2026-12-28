@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-server="cn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1019" />
+  <meta name="description" content="NIKKE 指挥官终端：支持《胜利女神：新的希望》国服与国际服 20 张分批截图识图、真立绘 Box 图鉴、六大玩法配队与活动日历。" />
+  <title>NIKKE 指挥官终端 · 胜利女神双服配队助手</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E6C58D'/%3E%3Cpath d='M16 46V18h8l14 17V18h8v28h-8L24 29v17h-8z' fill='%23241A0E'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/styles/app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 顶部极简指挥栏（单行紧凑，设置齿轮自带 7px 服务状态圆点） -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="36" rx="10" fill="#E6C58D" />
+              <path d="M9.5 25.5V10.5H13.8L21.6 20.1V10.5H26V25.5H21.7L13.9 15.9V25.5H9.5Z" fill="#241A0E" />
+              <circle cx="28.5" cy="8.5" r="2.6" fill="#241A0E" />
+            </svg>
+          </div>
+          <h1 class="brand-title">NIKKE 指挥官终端</h1>
+        </div>
+
+        <nav class="app-nav" id="app-nav" role="tablist" aria-label="主功能区切换">
+          <div class="app-nav-inner">
+            <button type="button" class="nav-tab is-active" data-tab="squads" role="tab" aria-selected="true" id="nav-tab-squads">
+              <svg class="nav-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.85">
+                <rect x="3" y="4" width="6" height="14" rx="2" />
+                <rect x="13" y="4" width="6" height="6" rx="2" />
+                <rect x="13" y="12" width="6" height="6" rx="2" />
+              </svg>
+              <span>配队</span>
+            </button>
+    
+            <button type="button" class="nav-tab" data-tab="box" role="tab" aria-selected="false" id="nav-tab-box">
+              <svg class="nav-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.85">
+                <rect x="3" y="5" width="16" height="12" rx="2.5" />
+                <circle cx="8.5" cy="10" r="1.6" />
+                <path d="M4.5 15.5 9.5 11l4 3.5 2.5-2.2 2.5 3.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>图鉴</span>
+            </button>
+    
+            <button type="button" class="nav-tab" data-tab="events" role="tab" aria-selected="false" id="nav-tab-events">
+              <svg class="nav-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.85">
+                <rect x="3" y="5" width="16" height="14" rx="2.5" />
+                <path d="M7 3v4M15 3v4M3 9.5h16" stroke-linecap="round" />
+                <circle cx="11" cy="14" r="1.5" fill="currentColor" stroke="none" />
+              </svg>
+              <span>活动</span>
+            </button>
+    
+            <button type="button" class="nav-tab" data-tab="advisor" role="tab" aria-selected="false" id="nav-tab-advisor">
+              <svg class="nav-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.85">
+                <path d="M11 3a7 7 0 0 1 5.6 11.2L18 19l-4.5-1.3A7 7 0 1 1 11 3Z" stroke-linejoin="round" />
+                <path d="M8.5 10.5h5M8.5 13.5h3" stroke-linecap="round" />
+              </svg>
+              <span>军师</span>
+            </button>
+          </div>
+        </nav>
+        <div class="server-switch" role="tablist" aria-label="切换服务器">
+          <button type="button" class="server-pill is-active" data-server="cn" role="tab" aria-selected="true" id="btn-server-cn">
+            <span class="server-dot server-dot--cn"></span>
+            <span class="server-label-full">国服 · 新的希望</span>
+            <span class="server-label-short">国服</span>
+          </button>
+          <button type="button" class="server-pill" data-server="global" role="tab" aria-selected="false" id="btn-server-global">
+            <span class="server-dot server-dot--global"></span>
+            <span class="server-label-full">国际服</span>
+            <span class="server-label-short">国际服</span>
+          </button>
+        </div>
+
+        <!-- 右侧：已录人数 + 带状态圆点的设置按钮（44x44 热区） -->
+        <div class="topbar-right">
+          <button type="button" class="stat-pill" id="btn-owned-pill" title="前往我的图鉴">
+            <strong class="stat-pill-value" id="header-owned-count">0</strong>
+            <span>位</span>
+          </button>
+
+          <button type="button" class="settings-icon-btn" id="btn-open-settings" title="识图服务检测中 · 点击打开设置" aria-label="识图与顾问设置">
+            <svg class="icon-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M10 12.8a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6Z" />
+              <path d="M16.2 10c0-.4 0-.8-.1-1.2l1.6-1.2-1.5-2.6-1.9.7a6.4 6.4 0 0 0-2-1.2L12 2.5H9l-.3 2a6.4 6.4 0 0 0-2 1.2l-1.9-.7-1.5 2.6 1.6 1.2c-.1.4-.1.8-.1 1.2s0 .8.1 1.2L3.3 12.4l1.5 2.6 1.9-.7c.6.5 1.3.9 2 1.2l.3 2h3l.3-2c.7-.3 1.4-.7 2-1.2l1.9.7 1.5-2.6-1.6-1.2c.1-.4.1-.8.1-1.2Z" stroke-linejoin="round" />
+            </svg>
+            <span class="settings-status-dot is-loading" id="vision-status-dot" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- ==================== TAB 1：配队 ==================== -->
+      <section class="tab-view is-active" id="tab-squads" role="tabpanel" aria-labelledby="nav-tab-squads">
+        <section id="lobby" aria-label="我的大厅">
+          <div class="art" id="lobby-art"><img alt=""></div>
+          <div class="lobby-copy">
+            <small>我的大厅</small>
+            <h2 id="lobby-name"></h2>
+            <div class="tools">
+              <button id="motion">▶ 动态</button><button id="inspect">全屏鉴赏</button>
+              <button id="choose">换看板</button><button id="wall">壁纸</button>
+            </div>
+          </div>
+          <button id="compact">战术模式</button>
+        </section>
+        <div class="squads-toolbar">
+          <div class="mode-tabs-wrap">
+            <div class="mode-tabs" id="mode-tabs" role="tablist" aria-label="六大玩法切换">
+              <button type="button" class="mode-tab is-active" data-mode="campaign" role="tab" aria-selected="true">主线推图</button>
+              <button type="button" class="mode-tab" data-mode="interception" role="tab" aria-selected="false">拦截战</button>
+              <button type="button" class="mode-tab" data-mode="soloRaid" role="tab" aria-selected="false">个突 5队</button>
+              <button type="button" class="mode-tab" data-mode="unionRaid" role="tab" aria-selected="false">联盟 3刀</button>
+              <button type="button" class="mode-tab" data-mode="pvp" role="tab" aria-selected="false">竞技场 PVP</button>
+              <button type="button" class="mode-tab" data-mode="tower" role="tab" aria-selected="false">企业塔 4塔</button>
+            </div>
+          </div>
+
+          <div class="squads-toolbar-right">
+            <span class="inline-dedupe-status is-hidden" id="mode-inline-status">✓ 无重复</span>
+            <div class="share-menu-wrap">
+              <button type="button" class="btn btn-accent-soft btn-sm" id="btn-share-menu" aria-haspopup="menu" aria-expanded="false">
+                <svg class="icon-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M10 3v9m0-9 3.2 3.2M10 3 6.8 6.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M4 12.5v2.8A1.7 1.7 0 0 0 5.7 17h8.6a1.7 1.7 0 0 0 1.7-1.7v-2.8" stroke-linecap="round" />
+                </svg>
+                <span>分享</span>
+              </button>
+              <div class="share-popover is-hidden" id="share-popover" role="menu">
+                <button type="button" class="share-menu-item" id="btn-copy-squads" role="menuitem">复制文字配队</button>
+                <button type="button" class="share-menu-item" id="btn-export-poster" role="menuitem">导出高清海报 (PNG)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 异常拦截 5 大 Boss 切换 + 属性微调 -->
+        <div class="interception-panel is-hidden" id="boss-element-bar" role="group" aria-label="异常拦截 Boss 与弱点筛选">
+          <div class="interception-row">
+            <div class="boss-chips" id="interception-boss-chips"></div>
+          </div>
+          <div class="interception-subrow">
+            <div class="boss-mech-inline is-hidden" id="interception-boss-summary"></div>
+            <div class="boss-el-inline">
+              <span class="inline-label">弱点属性：</span>
+              <div class="boss-chips" id="boss-element-chips"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 仅在缺员或异常冲突时展示精炼提示条 -->
+        <div class="mode-meta-bar is-hidden" id="mode-meta-bar"></div>
+
+        <!-- 配队五人真头像舞台 / 空状态大气引导卡 -->
+        <div class="squads-container" id="squads-container" aria-live="polite"></div>
+      </section>
+
+      <!-- ==================== TAB 2：图鉴（20 张分批识图 + 浏览/批量勾选） ==================== -->
+      <section class="tab-view is-hidden" id="tab-box" role="tabpanel" aria-labelledby="nav-tab-box">
+        <section class="panel upload-card" id="section-upload" aria-labelledby="upload-heading">
+          <div class="upload-head">
+            <div class="upload-head-title">
+              <h2 class="section-title" id="upload-heading">截图识图</h2>
+              <p class="section-sub upload-head-sub">当前：<strong id="upload-server-label">国服 · 新的希望</strong> · 最多 20 张自动分批合并</p>
+            </div>
+            <div class="upload-head-right">
+              <span class="count-chip" id="file-count-chip">0 / 20</span>
+              <button type="button" class="btn btn-primary btn-sm upload-quick-pick" id="btn-quick-pick-files">+ 选图</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-upload-card" aria-expanded="true" aria-controls="upload-card-body">收起</button>
+            </div>
+          </div>
+
+          <div class="upload-card-body" id="upload-card-body">
+            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="点击或拖拽上传最多 20 张妮姬列表截图">
+              <input type="file" id="file-input" class="sr-only" accept="image/*" multiple />
+              <div class="dropzone-icon" aria-hidden="true">
+                <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="5" y="8" width="30" height="24" rx="5" />
+                  <circle cx="14.5" cy="16.5" r="2.5" />
+                  <path d="M7.5 28.5 16 20.5l6.5 6 4.5-4 5.5 6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="dropzone-copy">
+                <p class="dropzone-title">选择或拖拽最多 20 张截图</p>
+                <p class="dropzone-sub">支持单张增量补传 · 纯内存不留存</p>
+              </div>
+              <span class="btn btn-outline btn-sm dropzone-cta">选择截图</span>
+            </div>
+
+            <div class="preview-strip is-hidden" id="file-preview-grid" aria-live="polite"></div>
+
+            <div class="accuracy-row">
+              <label class="accuracy-toggle" for="toggle-high-accuracy">
+                <input type="checkbox" id="toggle-high-accuracy" class="accuracy-checkbox" />
+                <span class="accuracy-switch-track" aria-hidden="true"></span>
+                <span class="accuracy-text">
+                  <strong>高精度识图</strong>
+                  <span class="accuracy-sub">提升长截图与相似角色的识别准确度</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="batch-progress is-hidden" id="batch-progress" role="status" aria-live="polite">
+              <div class="batch-progress-head">
+                <span id="batch-progress-text">正在准备分批识图...</span>
+                <strong id="batch-progress-pct">0%</strong>
+              </div>
+              <div class="batch-progress-track">
+                <div class="batch-progress-fill" id="batch-progress-fill" style="width:0%"></div>
+              </div>
+            </div>
+
+            <div class="upload-actions">
+              <button type="button" class="btn btn-primary btn-lg" id="btn-recognize">
+                <span class="btn-spinner is-hidden" id="recognize-spinner" aria-hidden="true"></span>
+                <span id="btn-recognize-text">开始识别我的妮姬</span>
+              </button>
+              <div class="quick-actions">
+                <button type="button" class="btn btn-accent-soft" id="btn-load-demo">加载示例 Box</button>
+                <button type="button" class="btn btn-ghost is-hidden" id="btn-clear-files">清空截图</button>
+                <button type="button" class="btn btn-danger-ghost" id="btn-clear-box">清空本服 Box</button>
+              </div>
+            </div>
+
+            <div class="result-banner is-hidden" id="recognize-result" role="status" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- 纯净大头像图鉴墙（默认浏览点头像开详情抽屉 / 批量勾选冻结排序秒点） -->
+        <section class="panel box-gallery-card" id="section-box" aria-labelledby="box-heading">
+          <div class="box-gallery-head">
+            <div class="box-gallery-title-block">
+              <h2 class="section-title" id="box-heading">我的妮姬图鉴</h2>
+              <p class="section-sub">
+                已拥有 <strong id="box-owned-total">0</strong> / <span id="box-roster-total">0</span> · 珍藏 <strong id="box-treasure-total">0</strong>
+                <span class="new-badge is-hidden" id="box-new-badge">新增 0</span>
+              </p>
+            </div>
+
+            <div class="box-gallery-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-batch-edit" aria-pressed="false">批量勾选</button>
+              <div class="search-wrap">
+                <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="9" cy="9" r="5.8" />
+                  <path d="m13.5 13.5 3.5 3.5" stroke-linecap="round" />
+                </svg>
+                <input
+                  type="search"
+                  id="box-search"
+                  class="search-input"
+                  placeholder="搜角色名或外号（如：黑莲、帽毗）"
+                  autocomplete="off"
+                />
+                <button type="button" class="search-clear is-hidden" id="btn-clear-search" aria-label="清除搜索">×</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="batch-mode-banner is-hidden" id="batch-mode-banner">
+            <span>批量勾选模式：点击头像快速切换拥有状态，排序已冻结防跳动</span>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-batch-done">完成并整理</button>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-group" id="box-quick-filters" role="group" aria-label="按拥有与爆裂筛选">
+              <button type="button" class="filter-chip is-active" data-filter="all">全部</button>
+              <button type="button" class="filter-chip" data-filter="owned">仅已拥有</button>
+              <button type="button" class="filter-chip" data-filter="b1">爆裂 I</button>
+              <button type="button" class="filter-chip" data-filter="b2">爆裂 II</button>
+              <button type="button" class="filter-chip" data-filter="b3">爆裂 III</button>
+              <button type="button" class="filter-chip" data-filter="treasure">有珍藏品</button>
+            </div>
+            <div class="filter-group" id="box-mfg-filters" role="group" aria-label="按企业筛选">
+              <button type="button" class="filter-chip is-active" data-mfg="all">全部企业</button>
+            </div>
+          </div>
+
+          <div class="box-grid" id="box-grid" aria-live="polite"></div>
+        </section>
+      </section>
+
+      <!-- ==================== TAB 3：活动（主次 Hero CG 画廊 + 上新 + CDK） ==================== -->
+      <section class="tab-view is-hidden" id="tab-events" role="tabpanel" aria-labelledby="nav-tab-events">
+        <div class="gallery-header">
+          <div>
+            <h2 class="section-title">版本活动 &amp; 上新</h2>
+            <p class="section-sub" id="events-headline">实时同步当前服务器官方大型活动、UP 妮姬与福利码</p>
+          </div>
+          <span class="count-chip" id="events-updated-chip">更新：--</span>
+        </div>
+
+        <div class="events-banner-wrap">
+          <div class="events-banner-grid" id="events-activities-list"></div>
+          <div class="events-pager-pill is-hidden" id="events-pager-pill">1 / 1</div>
+        </div>
+
+        <section class="panel upcoming-section">
+          <div class="sub-section-head">
+            <h3 class="sub-section-title">当期 UP &amp; 即将上新</h3>
+            <span class="count-chip" id="events-nikke-count">0 位</span>
+          </div>
+          <div class="upcoming-portrait-grid" id="events-upcoming-list"></div>
+        </section>
+
+        <section class="panel giftcodes-section" id="events-giftcodes"></section>
+        <section class="panel">
+          <div class="sub-section-head"><h3 class="sub-section-title">官方剧情 CG 壁纸图库</h3>
+            <select id="story" aria-label="剧情分组"><option value="">全部剧情</option></select>
+          </div>
+          <div id="stills">正在读取图库…</div>
+        </section>
+      </section>
+
+      <!-- ==================== TAB 4：军师（提问入口前置 + 精简诊断折叠） ==================== -->
+      <section class="tab-view is-hidden" id="tab-advisor" role="tabpanel" aria-labelledby="nav-tab-advisor">
+        <section class="panel ai-panel" id="ai-advisor-panel">
+          <div class="sub-section-head">
+            <div>
+              <h2 class="section-title">战术军师</h2>
+              <p class="section-sub">基于当前服 Box、突破星级与六大玩法排阵提供实战建议</p>
+            </div>
+            <span class="ai-mode-pill is-hidden" id="ai-mode-pill">就绪</span>
+          </div>
+
+          <div class="ai-quick-prompts" id="ai-quick-prompts">
+            <button type="button" class="prompt-chip" data-question="我最缺哪张卡/金票换谁？">我最缺哪张卡/金票换谁？</button>
+            <button type="button" class="prompt-chip" data-question="当前 Box 技能书和石头先给谁？">当前 Box 技能书和石头先给谁？</button>
+            <button type="button" class="prompt-chip" data-question="帮我点评这套个突 5 队怎么调">帮我点评这套个突 5 队怎么调</button>
+          </div>
+
+          <form class="ai-form" id="ai-form">
+            <textarea
+              id="ai-question-input"
+              class="ai-textarea"
+              rows="2"
+              placeholder="输入你想问军师的问题，例如：我主线卡关了怎么调站位？"
+            ></textarea>
+            <div class="ai-form-footer">
+              <span class="section-sub">结合实时配队数据即时生成建议</span>
+              <button type="submit" class="btn btn-primary" id="btn-ask-ai">
+                <span class="btn-spinner is-hidden" id="ai-spinner" aria-hidden="true"></span>
+                <span id="btn-ask-ai-text">获取战术建议</span>
+              </button>
+            </div>
+          </form>
+
+          <div class="ai-output" id="ai-advice-output" aria-live="polite">
+            <div class="ai-placeholder">
+              <p>点击上方快捷问题或输入自定义问题，我将结合你当前的 <strong>Box 阵容</strong>、<strong>爆裂循环</strong>与<strong>国服/国际服环境</strong>给出可直接落地的配队和养成建议。</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="diagnosis-grid">
+          <section class="panel">
+            <div class="sub-section-head">
+              <div>
+                <h3 class="sub-section-title">最值得补</h3>
+                <p class="section-sub">差 1 张卡激活 S 级核心体系</p>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm is-hidden" id="btn-expand-missing">查看全部</button>
+            </div>
+            <div class="diagnosis-portrait-list" id="diagnosis-missing"></div>
+          </section>
+
+          <section class="panel">
+            <div class="sub-section-head">
+              <div>
+                <h3 class="sub-section-title">优先培养</h3>
+                <p class="section-sub">技能书与 T10 词条投入顺序</p>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm is-hidden" id="btn-expand-priority">查看全部</button>
+            </div>
+            <div class="diagnosis-portrait-list" id="diagnosis-priority"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 模态框 1：角色养成详情卡（移动端自动变为 88dvh 底部抽屉，头尾固定中间滚动） -->
+  <div class="modal-backdrop modal-backdrop--sheet is-hidden" id="modal-nikke" role="dialog" aria-modal="true" aria-labelledby="modal-nikke-title">
+    <div class="modal-card modal-card--nikke">
+      <div class="modal-header modal-sheet-header">
+        <div class="modal-nikke-head" id="modal-nikke-head"></div>
+        <button type="button" class="modal-close" data-close-modal="modal-nikke" aria-label="关闭弹窗">×</button>
+      </div>
+      <div class="modal-body modal-sheet-body" id="modal-nikke-body"></div>
+      <div class="modal-sheet-footer" id="modal-nikke-footer"></div>
+    </div>
+  </div>
+
+  <!-- 模态框 2：识图与顾问高级设置 -->
+  <div class="modal-backdrop is-hidden" id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="modal-settings-title">
+    <div class="modal-card modal-card--settings">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="modal-settings-title">识图与顾问设置</h3>
+          <p class="modal-sub">查看服务状态，或填写个人临时 API Key</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-settings" aria-label="关闭弹窗">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-block">
+          <h4 class="settings-label">当前服务状态</h4>
+          <div class="provider-status-list" id="settings-provider-list">
+            <div class="provider-row">正在读取服务状态...</div>
+          </div>
+        </div>
+
+        <form class="settings-form" id="settings-form">
+          <div class="settings-block">
+            <h4 class="settings-label">自定义 API Key（高级选项，选填）</h4>
+            <div class="privacy-notice">
+              Key 仅保存在当前浏览器本地 <code>localStorage</code>，不上传入库；服务端默认锁定官方 HTTPS 接口保障安全。
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="setting-provider" class="form-label">通道选择</label>
+            <select id="setting-provider" class="form-control">
+              <option value="auto">自动选择（推荐）</option>
+              <option value="a">国内通道 A</option>
+              <option value="b">国内通道 B</option>
+              <option value="c">国际通道</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="setting-apikey" class="form-label">API Key</label>
+            <div class="input-with-btn">
+              <input type="password" id="setting-apikey" class="form-control" placeholder="留空则使用服务端默认额度" autocomplete="off" />
+              <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-key-vis">显示</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="setting-model" class="form-label">指定版本（选填）</label>
+            <input type="password" id="setting-model" class="form-control" placeholder="留空自动使用推荐版本" autocomplete="off" />
+          </div>
+
+          <div class="modal-footer-actions">
+            <button type="button" class="btn btn-danger-ghost" id="btn-clear-custom-api">清除自定义 Key</button>
+            <div class="modal-footer-right">
+              <button type="button" class="btn btn-ghost" data-close-modal="modal-settings">取消</button>
+              <button type="submit" class="btn btn-primary">保存配置</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 模态框 3：高清配队海报 PNG 预览与下载 -->
+  <div class="modal-backdrop is-hidden" id="modal-poster" role="dialog" aria-modal="true" aria-labelledby="modal-poster-title">
+    <div class="modal-card modal-card--poster">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="modal-poster-title">高清配队分享图</h3>
+          <p class="modal-sub" id="poster-meta-text">可直接下载，或在手机端长按图片保存分享</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-poster" aria-label="关闭弹窗">×</button>
+      </div>
+      <div class="modal-body poster-modal-body">
+        <div class="poster-preview-wrap">
+          <img id="poster-preview-img" class="poster-preview-img" alt="妮姬配队分享图预览" />
+        </div>
+        <div class="modal-footer-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-poster">关闭</button>
+          <a id="btn-download-poster-link" class="btn btn-primary" download="nikke-squad-poster.png" href="#">下载 PNG 海报</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 模态框 4：防误操作二次确认弹窗 -->
+  <div class="modal-backdrop is-hidden" id="modal-confirm" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-title">
+    <div class="modal-card modal-card--confirm">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-confirm-title">请确认操作</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-confirm" aria-label="关闭弹窗">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-message" id="modal-confirm-message"></p>
+        <div class="modal-footer-actions">
+          <span></span>
+          <div class="modal-footer-right">
+            <button type="button" class="btn btn-ghost" id="btn-confirm-cancel" data-close-modal="modal-confirm">取消</button>
+            <button type="button" class="btn btn-primary" id="btn-confirm-ok">确定执行</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全局单条覆盖式轻提示 -->
+  <dialog id="picker" aria-label="换看板">
+    <div class="tools"><strong>换看板</strong><select id="scope" aria-label="角色范围"><option>全部</option><option>已拥有</option></select>
+      <input type="search" id="lookup" placeholder="搜索角色" aria-label="搜索角色">
+      <button data-dismiss>关闭</button></div>
+    <div id="candidates"></div>
+  </dialog>
+  <dialog id="viewer" aria-label="全屏鉴赏">
+    <div id="pan">
+      <div id="view-art" class="art"><img alt=""></div>
+      <div class="combat-reticle" id="combat-reticle" aria-hidden="true"></div>
+    </div>
+    <header class="view-top">
+      <div class="view-top-left">
+        <button type="button" class="view-icon-btn" data-dismiss aria-label="返回">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>
+        </button>
+        <div class="view-title-wrap">
+          <strong id="view-name"></strong>
+          <span id="view-status" role="status"></span>
+        </div>
+      </div>
+      <div class="view-top-right">
+        <button type="button" class="view-icon-btn" id="pin" title="设为看板" aria-label="设为看板">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m10 3 2.1 4.3 4.7.7-3.4 3.3.8 4.7-4.2-2.2-4.2 2.2.8-4.7-3.4-3.3 4.7-.7L10 3Z"/></svg>
+        </button>
+        <button type="button" class="view-icon-btn" id="make" title="壁纸工坊" aria-label="壁纸工坊">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="12" rx="2.2"/><circle cx="7.5" cy="8.2" r="1.2"/><path d="m4.5 14 3.8-3.8 2.8 2.6 2.1-2.1 2.3 3.3"/></svg>
+        </button>
+        <button type="button" class="view-icon-btn" id="view-more-btn" title="更多设置" aria-label="更多设置" aria-expanded="false">
+          <svg viewBox="0 0 20 20" fill="currentColor"><circle cx="4.5" cy="10" r="1.5"/><circle cx="10" cy="10" r="1.5"/><circle cx="15.5" cy="10" r="1.5"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="view-more-sheet" id="view-more-sheet" hidden>
+      <div class="view-more-row">
+        <span>背景</span>
+        <div class="view-scene-pills" id="view-scene-pills">
+          <button type="button" data-scene-idx="0" aria-pressed="true">深海</button>
+          <button type="button" data-scene-idx="1" aria-pressed="false">网格</button>
+          <button type="button" data-scene-idx="2" aria-pressed="false">星云</button>
+          <button type="button" data-scene-idx="3" aria-pressed="false">纯黑</button>
+        </div>
+        <select id="scene" class="sr-only" aria-label="切换背景"><option>深海暗调</option><option>战术网格</option><option>极光星云</option><option>纯黑</option></select>
+      </div>
+      <div class="view-more-actions">
+        <button type="button" class="view-mini-btn" id="play">▶ 动态</button>
+        <button type="button" class="view-mini-btn" id="recenter">复位构图</button>
+        <button type="button" class="view-mini-btn" id="view-clean-btn">纯享模式</button>
+      </div>
+    </div>
+
+    <div class="view-bottom" id="view-bottom">
+      <div class="view-dock" id="poses">
+        <div class="pose-segment" role="group" aria-label="鉴赏模式">
+          <button type="button" data-pose="idle" aria-pressed="true">大厅</button>
+          <button type="button" data-pose="combat" aria-pressed="false">战斗</button>
+        </div>
+        <div class="view-dock-zoom" id="view-dock-zoom">
+          <span class="view-dock-sep" aria-hidden="true"></span>
+          <input type="range" aria-label="鉴赏缩放" id="zoom" min=".6" max="3" step=".01" value="1">
+          <span class="view-zoom-val" id="view-zoom-val">1.0×</span>
+          <button type="button" class="view-dock-reset" id="view-dock-reset" title="复位构图" aria-label="复位构图">↺</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="studio" aria-label="壁纸工坊">
+    <div class="preview"><canvas id="proof"></canvas></div>
+    <div class="editor">
+      <div class="tools"><h2>壁纸工坊</h2><button data-dismiss>关闭</button></div>
+      <p id="source-label" role="status"></p>
+      <label>设备<select id="device"></select></label>
+      <label>背景<select id="paper"><option>深海极夜</option><option>战术微光</option><option>星云渐变</option><option>纯净暗灰</option></select></label>
+      <label id="safe-label">锁屏时间安全区预览<input id="safe" type="checkbox" checked></label>
+      <label>缩放<input type="range" min=".1" max="4" step=".01" id="scale"></label>
+      <label>暗角<input type="range" min="0" max="1" step=".01" id="shade"></label>
+      <div class="tools"><button id="reset-paper">复位</button><button data-export="jpeg">高清 JPG</button><button data-export="png">导出 PNG</button></div>
+    </div>
+  </dialog>
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1931 @@
+{
+  "updatedAt": "2026-12-28",
+  "nikkes": {
+    "crown": {
+      "dbId": "c330",
+      "fbFile": "c330_00.png",
+      "l2dDir": "c330",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "rapi-red-hood": {
+      "dbId": "c016",
+      "fbFile": "c016_00.png",
+      "l2dDir": "c016",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "little-mermaid": {
+      "dbId": "c513",
+      "fbFile": "c513_00.png",
+      "l2dDir": "c513",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "cinderella": {
+      "dbId": "c511",
+      "fbFile": "c511_00.png",
+      "l2dDir": "c511",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "red-hood": {
+      "dbId": "c470",
+      "fbFile": "c470_00.png",
+      "l2dDir": "c470",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "scarlet-black-shadow": {
+      "dbId": "c225",
+      "fbFile": "c225_00.png",
+      "l2dDir": "c225",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "modernia": {
+      "dbId": "c260",
+      "fbFile": "c260_00.png",
+      "l2dDir": "c260",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "grave": {
+      "dbId": "c510",
+      "fbFile": "c510_00.png",
+      "l2dDir": "c510",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "dorothy": {
+      "dbId": "c233",
+      "fbFile": "c233_00.png",
+      "l2dDir": "c233",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "scarlet": {
+      "dbId": "c222",
+      "fbFile": "c222_00.png",
+      "l2dDir": "c222",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "snow-white": {
+      "dbId": "c220",
+      "fbFile": "c220_00.png",
+      "l2dDir": "c220",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "snow-white-innocent-days": {
+      "dbId": "c224",
+      "fbFile": "c224_00.png",
+      "l2dDir": "c224",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "rapunzel": {
+      "dbId": "c221",
+      "fbFile": "c221_00.png",
+      "l2dDir": "c221",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "noah": {
+      "dbId": "c232",
+      "fbFile": "c232_00.png",
+      "l2dDir": "c232",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "mihara-bonding-chain": {
+      "dbId": "c162",
+      "fbFile": "c162_00.png",
+      "l2dDir": "c162",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "harran": {
+      "dbId": "c230",
+      "fbFile": "c230_00.png",
+      "l2dDir": "c230",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "isabel": {
+      "dbId": "c231",
+      "fbFile": "c231_00.png",
+      "l2dDir": "c231",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "nihilister": {
+      "dbId": "c261",
+      "fbFile": "c261_00.png",
+      "l2dDir": "c261",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "liter": {
+      "dbId": "c082",
+      "fbFile": "c082_00.png",
+      "l2dDir": "c082",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "d-killer-wife": {
+      "dbId": "c043",
+      "fbFile": "c043_00.png",
+      "l2dDir": "c043",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "rouge": {
+      "dbId": "c272",
+      "fbFile": "c272_00.png",
+      "l2dDir": "c272",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "naga": {
+      "dbId": "c450",
+      "fbFile": "c450_00.png",
+      "l2dDir": "c450",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "tia": {
+      "dbId": "c451",
+      "fbFile": "c451_00.png",
+      "l2dDir": "c451",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "blanc": {
+      "dbId": "c270",
+      "fbFile": "c270_00.png",
+      "l2dDir": "c270",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "noir": {
+      "dbId": "c271",
+      "fbFile": "c271_00.png",
+      "l2dDir": "c271",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "mast-romantic-maid": {
+      "dbId": "c354",
+      "fbFile": "c354_00.png",
+      "l2dDir": "c354",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "anchor-innocent-maid": {
+      "dbId": "c355",
+      "fbFile": "c355_00.png",
+      "l2dDir": "c355",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "helm": {
+      "dbId": "c352",
+      "fbFile": "c352_00.png",
+      "l2dDir": "c352",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "alice": {
+      "dbId": "c191",
+      "fbFile": "c191_00.png",
+      "l2dDir": "c191",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "maxwell": {
+      "dbId": "c102",
+      "fbFile": "c102_00.png",
+      "l2dDir": "c102",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "anis-sparkling-summer": {
+      "dbId": "c015",
+      "fbFile": "c015_00.png",
+      "l2dDir": "c015",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "ludmilla-winter-owner": {
+      "dbId": "c194",
+      "fbFile": "c194_00.png",
+      "l2dDir": "c194",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "ein": {
+      "dbId": "c391",
+      "fbFile": "c391_00.png",
+      "l2dDir": "c391",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "maiden-ice-rose": {
+      "dbId": "c183",
+      "fbFile": "c183_00.png",
+      "l2dDir": "c183",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "quency-escape-queen": {
+      "dbId": "c403",
+      "fbFile": "c403_00.png",
+      "l2dDir": "c403",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "phantom": {
+      "dbId": "c580",
+      "fbFile": "c580_00.png",
+      "l2dDir": "c580",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "mana": {
+      "dbId": "c290",
+      "fbFile": "c290_00.png",
+      "l2dDir": "c290",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "flora": {
+      "dbId": "c411",
+      "fbFile": "c411_00.png",
+      "l2dDir": "c411",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "jackal": {
+      "dbId": "c111",
+      "fbFile": "c111_00.png",
+      "l2dDir": "c111",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "centi": {
+      "dbId": "c080",
+      "fbFile": "c080_00.png",
+      "l2dDir": "c080",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "biscuit": {
+      "dbId": "c381",
+      "fbFile": "c381_00.png",
+      "l2dDir": "c381",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "noise": {
+      "dbId": "c430",
+      "fbFile": "c430_00.png",
+      "l2dDir": "c430",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "moran": {
+      "dbId": "c281",
+      "fbFile": "c281_00.png",
+      "l2dDir": "c281",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "rosanna": {
+      "dbId": "c280",
+      "fbFile": "c280_00.png",
+      "l2dDir": "c280",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "bay": {
+      "dbId": "c550",
+      "fbFile": "c550_00.png",
+      "l2dDir": "c550",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "anne-miracle-fairy": {
+      "dbId": "c121",
+      "fbFile": "c121_00.png",
+      "l2dDir": "c121",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "poli": {
+      "dbId": "c030",
+      "fbFile": "c030_00.png",
+      "l2dDir": "c030",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "tove": {
+      "dbId": "c192",
+      "fbFile": "c192_00.png",
+      "l2dDir": "c192",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "leona": {
+      "dbId": "c382",
+      "fbFile": "c382_00.png",
+      "l2dDir": "c382",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "drake": {
+      "dbId": "c101",
+      "fbFile": "c101_00.png",
+      "l2dDir": "c101",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "soda-twinkling-bunny": {
+      "dbId": "c314",
+      "fbFile": "c314_00.png",
+      "l2dDir": "c314",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "alice-wonderland-bunny": {
+      "dbId": "c195",
+      "fbFile": "c195_00.png",
+      "l2dDir": "c195",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "privaty-unkind-maid": {
+      "dbId": "c313",
+      "fbFile": "c313_00.png",
+      "l2dDir": "c313",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "sugar": {
+      "dbId": "c140",
+      "fbFile": "c140_00.png",
+      "l2dDir": "c140",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "laplace": {
+      "dbId": "c100",
+      "fbFile": "c100_00.png",
+      "l2dDir": "c100",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "privaty": {
+      "dbId": "c170",
+      "fbFile": "c170_00.png",
+      "l2dDir": "c170",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "volume": {
+      "dbId": "c431",
+      "fbFile": "c431_00.png",
+      "l2dDir": "c431",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "pepper": {
+      "dbId": "c131",
+      "fbFile": "c131_00.png",
+      "l2dDir": "c131",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "mast": {
+      "dbId": "c350",
+      "fbFile": "c350_00.png",
+      "l2dDir": "c350",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "ludmilla": {
+      "dbId": "c190",
+      "fbFile": "c190_00.png",
+      "l2dDir": "c190",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "viper": {
+      "dbId": "c112",
+      "fbFile": "c112_00.png",
+      "l2dDir": "c112",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "marciana": {
+      "dbId": "c321",
+      "fbFile": "c321_00.png",
+      "l2dDir": "c321",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "rosanna-chic-ocean": {
+      "dbId": "c283",
+      "fbFile": "c283_00.png",
+      "l2dDir": "c283",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "sakura-bloom-in-summer": {
+      "dbId": "c284",
+      "fbFile": "c284_00.png",
+      "l2dDir": "c284",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "mary-bay-goddess": {
+      "dbId": "c132",
+      "fbFile": "c132_00.png",
+      "l2dDir": "c132",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "helm-aquamarine": {
+      "dbId": "c353",
+      "fbFile": "c353_00.png",
+      "l2dDir": "c353",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "guillotine": {
+      "dbId": "c180",
+      "fbFile": "c180_00.png",
+      "l2dDir": "c180",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "vesti": {
+      "dbId": "c091",
+      "fbFile": "c091_00.png",
+      "l2dDir": "c091",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "diesel": {
+      "dbId": "c072",
+      "fbFile": "c072_00.png",
+      "l2dDir": "c072",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "yulha": {
+      "dbId": "c171",
+      "fbFile": "c171_00.png",
+      "l2dDir": "c171",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "miranda": {
+      "dbId": "c032",
+      "fbFile": "c032_00.png",
+      "l2dDir": "c032",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "emma": {
+      "dbId": "c090",
+      "fbFile": "c090_00.png",
+      "l2dDir": "c090",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "mary": {
+      "dbId": "c130",
+      "fbFile": "c130_00.png",
+      "l2dDir": "c130",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "sakura": {
+      "dbId": "c282",
+      "fbFile": "c282_00.png",
+      "l2dDir": "c282",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "exia": {
+      "dbId": "c210",
+      "fbFile": "c210_00.png",
+      "l2dDir": "c210",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "frima": {
+      "dbId": "c142",
+      "fbFile": "c142_00.png",
+      "l2dDir": "c142",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "trony": {
+      "dbId": "c501",
+      "fbFile": "c501_00.png",
+      "l2dDir": "c501",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "zwei": {
+      "dbId": "c390",
+      "fbFile": "c390_00.png",
+      "l2dDir": "c390",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "crow": {
+      "dbId": "c110",
+      "fbFile": "c110_00.png",
+      "l2dDir": "c110",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "yan": {
+      "dbId": "c201",
+      "fbFile": "c201_00.png",
+      "l2dDir": "c201",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "folkwang": {
+      "dbId": "c242",
+      "fbFile": "c242_00.png",
+      "l2dDir": "c242",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "dolla": {
+      "dbId": "c202",
+      "fbFile": "c202_00.png",
+      "l2dDir": "c202",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "rupee": {
+      "dbId": "c200",
+      "fbFile": "c200_00.png",
+      "l2dDir": "c200",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "novel": {
+      "dbId": "c212",
+      "fbFile": "c212_00.png",
+      "l2dDir": "c212",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "admi": {
+      "dbId": "c172",
+      "fbFile": "c172_00.png",
+      "l2dDir": "c172",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "guilty": {
+      "dbId": "c400",
+      "fbFile": "c400_00.png",
+      "l2dDir": "c400",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "quency": {
+      "dbId": "c402",
+      "fbFile": "c402_00.png",
+      "l2dDir": "c402",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "sin": {
+      "dbId": "c401",
+      "fbFile": "c401_00.png",
+      "l2dDir": "c401",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "brid": {
+      "dbId": "c070",
+      "fbFile": "c070_00.png",
+      "l2dDir": "c070",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "soline": {
+      "dbId": "c071",
+      "fbFile": "c071_00.png",
+      "l2dDir": "c071",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "maiden": {
+      "dbId": "c181",
+      "fbFile": "c181_00.png",
+      "l2dDir": "c181",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "d": {
+      "dbId": "c040",
+      "fbFile": "c040_00.png",
+      "l2dDir": "c040",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "eunhwa": {
+      "dbId": "c092",
+      "fbFile": "c092_00.png",
+      "l2dDir": "c092",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "signal": {
+      "dbId": "c022",
+      "fbFile": "c022_00.png",
+      "l2dDir": "c022",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "epinel": {
+      "dbId": "c241",
+      "fbFile": "c241_00.png",
+      "l2dDir": "c241",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "yuni": {
+      "dbId": "c160",
+      "fbFile": "c160_00.png",
+      "l2dDir": "c160",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "julia": {
+      "dbId": "c150",
+      "fbFile": "c150_00.png",
+      "l2dDir": "c150",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "elegg": {
+      "dbId": "c500",
+      "fbFile": "c500_00.png",
+      "l2dDir": "c500",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "kilo": {
+      "dbId": "c361",
+      "fbFile": "c361_00.png",
+      "l2dDir": "c361",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "milk": {
+      "dbId": "c141",
+      "fbFile": "c141_00.png",
+      "l2dDir": "c141",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "soda": {
+      "dbId": "c312",
+      "fbFile": "c312_00.png",
+      "l2dDir": "c312",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "cocoa": {
+      "dbId": "c311",
+      "fbFile": "c311_00.png",
+      "l2dDir": "c311",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "aria": {
+      "dbId": "c432",
+      "fbFile": "c432_00.png",
+      "l2dDir": "c432",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "nero": {
+      "dbId": "c380",
+      "fbFile": "c380_00.png",
+      "l2dDir": "c380",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "ade": {
+      "dbId": "c310",
+      "fbFile": "c310_00.png",
+      "l2dDir": "c310",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "clay": {
+      "dbId": "c551",
+      "fbFile": "c551_00.png",
+      "l2dDir": "c551",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "bready": {
+      "dbId": "c520",
+      "fbFile": "c520_00.png",
+      "l2dDir": "c520",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "trina": {
+      "dbId": "c412",
+      "fbFile": "c412_00.png",
+      "l2dDir": "c412",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "rupee-winter-shopper": {
+      "dbId": "c203",
+      "fbFile": "c203_00.png",
+      "l2dDir": "c203",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "mica-snow-buddy": {
+      "dbId": "c062",
+      "fbFile": "c062_00.png",
+      "l2dDir": "c062",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "neon-blue-ocean": {
+      "dbId": "c014",
+      "fbFile": "c014_00.png",
+      "l2dDir": "c014",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "guillotine-winter-slayer": {
+      "dbId": "c182",
+      "fbFile": "c182_00.png",
+      "l2dDir": "c182",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "rumani": {
+      "dbId": "c240",
+      "fbFile": "c240_00.png",
+      "l2dDir": "c240",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "crust": {
+      "dbId": "c521",
+      "fbFile": "c521_00.png",
+      "l2dDir": "c521",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "arcana": {
+      "dbId": "c581",
+      "fbFile": "c581_00.png",
+      "l2dDir": "c581",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "cecil": {
+      "dbId": "c929",
+      "fbFile": "c929_00.png",
+      "l2dDir": "c929",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "k": {
+      "dbId": "c041",
+      "fbFile": "c041_00.png",
+      "l2dDir": "c041",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "raven": {
+      "dbId": "c851",
+      "fbFile": "c851_00.png",
+      "l2dDir": "c851",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "eve": {
+      "dbId": "c850",
+      "fbFile": "c850_00.png",
+      "l2dDir": "c850",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "dorothy-serendipity": {
+      "dbId": "c234",
+      "fbFile": "c234_00.png",
+      "l2dDir": "c234",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "elegg-boom-and-shock": {
+      "dbId": "c502",
+      "fbFile": "c502_00.png",
+      "l2dDir": "c502",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "rapunzel-pure-grace": {
+      "dbId": "c226",
+      "fbFile": "c226_00.png",
+      "l2dDir": "c226",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "chime": {
+      "dbId": "c331",
+      "fbFile": "c331_00.png",
+      "l2dDir": "c331",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "nayuta": {
+      "dbId": "c223",
+      "fbFile": "c223_00.png",
+      "l2dDir": "c223",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "liberalio": {
+      "dbId": "c262",
+      "fbFile": "c262_00.png",
+      "l2dDir": "c262",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "velvet": {
+      "dbId": "c316",
+      "fbFile": "c316_00.png",
+      "l2dDir": "c316",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "ade-agent-bunny": {
+      "dbId": "c315",
+      "fbFile": "c315_00.png",
+      "l2dDir": "c315",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "milk-blooming-bunny": {
+      "dbId": "c143",
+      "fbFile": "c143_00.png",
+      "l2dDir": "c143",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "quiry-blind-rudolph": {
+      "dbId": "c034",
+      "fbFile": "c034_00.png",
+      "l2dDir": "c034",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "dorothy-goddess": {
+      "dbId": "c474",
+      "fbFile": "c474_00.png",
+      "l2dDir": "c474",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "snow-white-heavy-arms": {
+      "dbId": "c471",
+      "fbFile": "c471_00.png",
+      "l2dDir": "c471",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "asuka": {
+      "dbId": "c830",
+      "fbFile": "c830_00.png",
+      "l2dDir": "c830",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "asuka-wille": {
+      "dbId": "c835",
+      "fbFile": "c835_00.png",
+      "l2dDir": "c835",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "rei-ayanami": {
+      "dbId": "c831",
+      "fbFile": "c831_00.png",
+      "l2dDir": "c831",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "rei-tentative-name": {
+      "dbId": "c834",
+      "fbFile": "c834_00.png",
+      "l2dDir": "c834",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "mari": {
+      "dbId": "c832",
+      "fbFile": "c832_00.png",
+      "l2dDir": "c832",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "2b": {
+      "dbId": "c810",
+      "fbFile": "c810_00.png",
+      "l2dDir": "c810",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "a2": {
+      "dbId": "c811",
+      "fbFile": "c811_00.png",
+      "l2dDir": "c811",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "emilia": {
+      "dbId": "c821",
+      "fbFile": "c821_00.png",
+      "l2dDir": "c821",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "rem": {
+      "dbId": "c820",
+      "fbFile": "c820_00.png",
+      "l2dDir": "c820",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "power": {
+      "dbId": "c801",
+      "fbFile": "c801_00.png",
+      "l2dDir": "c801",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "makima": {
+      "dbId": "c800",
+      "fbFile": "c800_00.png",
+      "l2dDir": "c800",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "ada-wong": {
+      "dbId": "c840",
+      "fbFile": "c840_00.png",
+      "l2dDir": "c840",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "jill-valentine": {
+      "dbId": "c841",
+      "fbFile": "c841_00.png",
+      "l2dDir": "c841",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "quiry": {
+      "dbId": "c033",
+      "fbFile": "c033_00.png",
+      "l2dDir": "c033",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "mori": {
+      "dbId": "c590",
+      "fbFile": "c590_00.png",
+      "l2dDir": "c590",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    },
+    "rei": {
+      "dbId": "c392",
+      "fbFile": "c392_00.png",
+      "l2dDir": "c392",
+      "poses": [
+        "idle",
+        "aim",
+        "cover"
+      ]
+    }
+  },
+  "galleries": [
+    {
+      "id": "icedragonsaga",
+      "title": "ICE DRAGON SAGA 冰龙传奇",
+      "category": "冬日剧情",
+      "items": [
+        {
+          "id": "icedragonsaga-0",
+          "folder": "icedragonsaga",
+          "file": "EventScene_icedragonsaga_05_1.png",
+          "label": "冰龙传奇 · 剧情 CG 01"
+        },
+        {
+          "id": "icedragonsaga-1",
+          "folder": "icedragonsaga",
+          "file": "EventScene_icedragonsaga_06.png",
+          "label": "冰龙传奇 · 剧情 CG 02"
+        },
+        {
+          "id": "icedragonsaga-2",
+          "folder": "icedragonsaga",
+          "file": "EventScene_icedragonsaga_11.png",
+          "label": "冰龙传奇 · 剧情 CG 03"
+        },
+        {
+          "id": "icedragonsaga-3",
+          "folder": "icedragonsaga",
+          "file": "EventTitle_icedragonsaga_03.png",
+          "label": "冰龙传奇 · 剧情 CG 04"
+        }
+      ]
+    },
+    {
+      "id": "goddessfall",
+      "title": "女神陨落",
+      "category": "朝圣者",
+      "items": [
+        {
+          "id": "goddessfall-0",
+          "folder": "goddessfall",
+          "file": "EventScene_goddessfall_15_2.webp",
+          "label": "女神陨落 · 剧情 CG 01"
+        },
+        {
+          "id": "goddessfall-1",
+          "folder": "goddessfall",
+          "file": "EventScene_goddessfall_16_2.webp",
+          "label": "女神陨落 · 剧情 CG 02"
+        },
+        {
+          "id": "goddessfall-2",
+          "folder": "goddessfall",
+          "file": "EventScene_goddessfall_19_1.webp",
+          "label": "女神陨落 · 剧情 CG 03"
+        },
+        {
+          "id": "goddessfall-3",
+          "folder": "goddessfall",
+          "file": "EventScene_goddessfall_28_3.webp",
+          "label": "女神陨落 · 剧情 CG 04"
+        }
+      ]
+    },
+    {
+      "id": "overzone",
+      "title": "OVER ZONE",
+      "category": "女神部队",
+      "items": [
+        {
+          "id": "overzone-0",
+          "folder": "overzone",
+          "file": "EventScene_OverZone_02.png",
+          "label": "OVER ZONE · 剧情 CG 01"
+        },
+        {
+          "id": "overzone-1",
+          "folder": "overzone",
+          "file": "EventScene_OverZone_04.png",
+          "label": "OVER ZONE · 剧情 CG 02"
+        },
+        {
+          "id": "overzone-2",
+          "folder": "overzone",
+          "file": "EventScene_OverZone_07.png",
+          "label": "OVER ZONE · 剧情 CG 03"
+        },
+        {
+          "id": "overzone-3",
+          "folder": "overzone",
+          "file": "EventScene_OverZone_09_2.png",
+          "label": "OVER ZONE · 剧情 CG 04"
+        }
+      ]
+    },
+    {
+      "id": "lastkingdom",
+      "title": "最后的王国",
+      "category": "皇冠",
+      "items": [
+        {
+          "id": "lastkingdom-0",
+          "folder": "lastkingdom",
+          "file": "EventScene_lastkingdom_03.png",
+          "label": "最后的王国 · 剧情 CG 01"
+        },
+        {
+          "id": "lastkingdom-1",
+          "folder": "lastkingdom",
+          "file": "EventScene_lastkingdom_09.png",
+          "label": "最后的王国 · 剧情 CG 02"
+        },
+        {
+          "id": "lastkingdom-2",
+          "folder": "lastkingdom",
+          "file": "EventScene_lastkingdom_10.png",
+          "label": "最后的王国 · 剧情 CG 03"
+        },
+        {
+          "id": "lastkingdom-3",
+          "folder": "lastkingdom",
+          "file": "EventScene_lastkingdom_13_2.png",
+          "label": "最后的王国 · 剧情 CG 04"
+        }
+      ]
+    },
+    {
+      "id": "oldtales",
+      "title": "尘封往事",
+      "category": "灰姑娘",
+      "items": [
+        {
+          "id": "oldtales-0",
+          "folder": "oldtales",
+          "file": "EventScene_oldtales_01_2.png",
+          "label": "尘封往事 · 剧情 CG 01"
+        },
+        {
+          "id": "oldtales-1",
+          "folder": "oldtales",
+          "file": "EventScene_oldtales_02_2.png",
+          "label": "尘封往事 · 剧情 CG 02"
+        },
+        {
+          "id": "oldtales-2",
+          "folder": "oldtales",
+          "file": "EventScene_oldtales_04.png",
+          "label": "尘封往事 · 剧情 CG 03"
+        },
+        {
+          "id": "oldtales-3",
+          "folder": "oldtales",
+          "file": "EventScene_oldtales_11_4.png",
+          "label": "尘封往事 · 剧情 CG 04"
+        }
+      ]
+    },
+    {
+      "id": "redash",
+      "title": "RED ASH",
+      "category": "小红帽",
+      "items": [
+        {
+          "id": "redash-0",
+          "folder": "redash",
+          "file": "EventScene_redash_07.png",
+          "label": "RED ASH · 剧情 CG 01"
+        },
+        {
+          "id": "redash-1",
+          "folder": "redash",
+          "file": "EventScene_redash_08.png",
+          "label": "RED ASH · 剧情 CG 02"
+        },
+        {
+          "id": "redash-2",
+          "folder": "redash",
+          "file": "EventScene_redash_09_2.png",
+          "label": "RED ASH · 剧情 CG 03"
+        },
+        {
+          "id": "redash-3",
+          "folder": "redash",
+          "file": "EventScene_redash_10_2.png",
+          "label": "RED ASH · 剧情 CG 04"
+        }
+      ]
+    },
+    {
+      "id": "footstepwalkrun",
+      "title": "脚步、漫步、奔跑",
+      "category": "拉毗",
+      "items": [
+        {
+          "id": "footstepwalkrun-0",
+          "folder": "footstepwalkrun",
+          "file": "EventScene_footstepwalkrun_04_2.png",
+          "label": "脚步漫步奔跑 · 剧情 CG 01"
+        },
+        {
+          "id": "footstepwalkrun-1",
+          "folder": "footstepwalkrun",
+          "file": "EventScene_footstepwalkrun_05.png",
+          "label": "脚步漫步奔跑 · 剧情 CG 02"
+        },
+        {
+          "id": "footstepwalkrun-2",
+          "folder": "footstepwalkrun",
+          "file": "footstepwalkrun_part1_main_char_02.png",
+          "label": "脚步漫步奔跑 · 剧情 CG 03"
+        },
+        {
+          "id": "footstepwalkrun-3",
+          "folder": "footstepwalkrun",
+          "file": "footstepwalkrun_part2_main_cha.png",
+          "label": "脚步漫步奔跑 · 剧情 CG 04"
+        }
+      ]
+    },
+    {
+      "id": "goldencoinrush",
+      "title": "金币大冲刺",
+      "category": "兔女郎",
+      "items": [
+        {
+          "id": "goldencoinrush-0",
+          "folder": "goldencoinrush",
+          "file": "EventScene_GoldenCoinRush_01_1.png",
+          "label": "金币大冲刺 · 剧情 CG 01"
+        },
+        {
+          "id": "goldencoinrush-1",
+          "folder": "goldencoinrush",
+          "file": "EventScene_GoldenCoinRush_03.png",
+          "label": "金币大冲刺 · 剧情 CG 02"
+        },
+        {
+          "id": "goldencoinrush-2",
+          "folder": "goldencoinrush",
+          "file": "EventScene_GoldenCoinRush_04.png",
+          "label": "金币大冲刺 · 剧情 CG 03"
+        },
+        {
+          "id": "goldencoinrush-3",
+          "folder": "goldencoinrush",
+          "file": "EventScene_GoldenCoinRush_05_2.png",
+          "label": "金币大冲刺 · 剧情 CG 04"
+        }
+      ]
+    },
+    {
+      "id": "brandnewyear",
+      "title": "全新一年",
+      "category": "新年庆典",
+      "items": [
+        {
+          "id": "brandnewyear-0",
+          "folder": "brandnewyear",
+          "file": "EventScene_BrandNewYear_01.png",
+          "label": "全新一年 · 剧情 CG 01"
+        }
+      ]
+    },
+    {
+      "id": "snowfalloasis",
+      "title": "飘雪绿洲",
+      "category": "冬日温泉",
+      "items": [
+        {
+          "id": "snowfalloasis-0",
+          "folder": "snowfalloasis",
+          "file": "EventScene_snowfalloasis_02_1.png",
+          "label": "飘雪绿洲 · 剧情 CG 01"
+        },
+        {
+          "id": "snowfalloasis-1",
+          "folder": "snowfalloasis",
+          "file": "EventScene_snowfalloasis_10.png",
+          "label": "飘雪绿洲 · 剧情 CG 02"
+        },
+        {
+          "id": "snowfalloasis-2",
+          "folder": "snowfalloasis",
+          "file": "EventScene_snowfalloasis_11.png",
+          "label": "飘雪绿洲 · 剧情 CG 03"
+        },
+        {
+          "id": "snowfalloasis-3",
+          "folder": "snowfalloasis",
+          "file": "EventScene_snowfalloasis_14.png",
+          "label": "飘雪绿洲 · 剧情 CG 04"
+        }
+      ]
+    },
+    {
+      "id": "miraclesnow",
+      "title": "奇迹雪",
+      "category": "圣诞经典",
+      "items": [
+        {
+          "id": "miraclesnow-0",
+          "folder": "miraclesnow",
+          "file": "EventScene_MiracleSnow_01.png",
+          "label": "奇迹雪 · 剧情 CG 01"
+        },
+        {
+          "id": "miraclesnow-1",
+          "folder": "miraclesnow",
+          "file": "EventScene_MiracleSnow_02.png",
+          "label": "奇迹雪 · 剧情 CG 02"
+        },
+        {
+          "id": "miraclesnow-2",
+          "folder": "miraclesnow",
+          "file": "EventScene_MiracleSnow_03.png",
+          "label": "奇迹雪 · 剧情 CG 03"
+        },
+        {
+          "id": "miraclesnow-3",
+          "folder": "miraclesnow",
+          "file": "EventScene_MiracleSnow_04.png",
+          "label": "奇迹雪 · 剧情 CG 04"
+        }
+      ]
+    },
+    {
+      "id": "beautyfullshot",
+      "title": "绝美定格",
+      "category": "夏日海滨",
+      "items": [
+        {
+          "id": "beautyfullshot-0",
+          "folder": "beautyfullshot",
+          "file": "beautyfullshot_album_bg.png",
+          "label": "绝美定格 · 剧情 CG 01"
+        },
+        {
+          "id": "beautyfullshot-1",
+          "folder": "beautyfullshot",
+          "file": "beautyfullshot_opening_bg_after_exilegae.png",
+          "label": "绝美定格 · 剧情 CG 02"
+        },
+        {
+          "id": "beautyfullshot-2",
+          "folder": "beautyfullshot",
+          "file": "EventScene_BeautyFullShot_01.png",
+          "label": "绝美定格 · 剧情 CG 03"
+        },
+        {
+          "id": "beautyfullshot-3",
+          "folder": "beautyfullshot",
+          "file": "EventScene_BeautyFullShot_06.png",
+          "label": "绝美定格 · 剧情 CG 04"
+        }
+      ]
+    },
+    {
+      "id": "bluewaterisland",
+      "title": "蔚蓝水岛",
+      "category": "夏日泳装",
+      "items": [
+        {
+          "id": "bluewaterisland-0",
+          "folder": "bluewaterisland",
+          "file": "EventScene_BluewaterIsland_02.png",
+          "label": "蔚蓝水岛 · 剧情 CG 01"
+        },
+        {
+          "id": "bluewaterisland-1",
+          "folder": "bluewaterisland",
+          "file": "EventScene_BluewaterIsland_03.png",
+          "label": "蔚蓝水岛 · 剧情 CG 02"
+        },
+        {
+          "id": "bluewaterisland-2",
+          "folder": "bluewaterisland",
+          "file": "EventScene_BluewaterIsland_04.png",
+          "label": "蔚蓝水岛 · 剧情 CG 03"
+        }
+      ]
+    },
+    {
+      "id": "unbreakablesphere",
+      "title": "不破之球",
+      "category": "周年剧情",
+      "items": [
+        {
+          "id": "unbreakablesphere-0",
+          "folder": "unbreakablesphere",
+          "file": "EventScene_unbreakablesphere_01_2.png",
+          "label": "不破之球 · 剧情 CG 01"
+        },
+        {
+          "id": "unbreakablesphere-1",
+          "folder": "unbreakablesphere",
+          "file": "EventScene_unbreakablesphere_04.png",
+          "label": "不破之球 · 剧情 CG 02"
+        },
+        {
+          "id": "unbreakablesphere-2",
+          "folder": "unbreakablesphere",
+          "file": "EventScene_unbreakablesphere_09.png",
+          "label": "不破之球 · 剧情 CG 03"
+        },
+        {
+          "id": "unbreakablesphere-3",
+          "folder": "unbreakablesphere",
+          "file": "EventScene_unbreakablesphere_10_1.png",
+          "label": "不破之球 · 剧情 CG 04"
+        }
+      ]
+    },
+    {
+      "id": "darkhero",
+      "title": "暗黑英雄",
+      "category": "电子纪元",
+      "items": [
+        {
+          "id": "darkhero-0",
+          "folder": "darkhero",
+          "file": "EventTitle_Darkhero_01.png",
+          "label": "暗黑英雄 · 剧情 CG 01"
+        }
+      ]
+    },
+    {
+      "id": "arkguardian",
+      "title": "方舟守护者",
+      "category": "特别剧情",
+      "items": [
+        {
+          "id": "arkguardian-0",
+          "folder": "arkguardian",
+          "file": "EventScene_arkguardian_03.webp",
+          "label": "方舟守护者 · 剧情 CG 01"
+        },
+        {
+          "id": "arkguardian-1",
+          "folder": "arkguardian",
+          "file": "EventScene_arkguardian_09_2.webp",
+          "label": "方舟守护者 · 剧情 CG 02"
+        },
+        {
+          "id": "arkguardian-2",
+          "folder": "arkguardian",
+          "file": "EventScene_arkguardian_13.webp",
+          "label": "方舟守护者 · 剧情 CG 03"
+        },
+        {
+          "id": "arkguardian-3",
+          "folder": "arkguardian",
+          "file": "EventScene_arkguardian_14_4.webp",
+          "label": "方舟守护者 · 剧情 CG 04"
+        }
+      ]
+    }
+  ]
+}

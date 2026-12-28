@@ -1,0 +1,41 @@
+name: Sync Global NIKKE Intel
+
+on:
+  schedule:
+    # 每天北京时间 10:30（UTC 02:30）自动追踪国际服最新活动、上新妮姬与礼包码
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-global:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run global live intel sync
+        env:
+          ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
+        run: |
+          node scripts/sync-live-feeds.mjs --source global
+          node scripts/sync-live-feeds.mjs --check
+
+      - name: Commit updated global live JSON feeds if changed
+        run: |
+          if git diff --quiet data/live-events-global.json data/roster-patches.json; then
+            echo "No global live feed changes detected."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/live-events-global.json data/roster-patches.json
+          git commit -m "chore(intel): sync global NIKKE live events and roster patches"
+          git push

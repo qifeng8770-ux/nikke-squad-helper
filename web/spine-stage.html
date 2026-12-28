@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>动态立绘</title>
+<link rel="stylesheet" href="/vendor/spine/spine-player.css">
+<style>
+:root { color-scheme:dark }
+html,body,#player,.spine-player,canvas {width:100%;height:100%;margin:0;overflow:hidden;background:transparent!important}
+</style>
+<div id="player"></div>
+<script>
+let player;
+let runtimeRef = null;
+let idleTrack = '';
+let aimXTrack = null;
+let aimYTrack = null;
+let aimActive = false;
+let targetAimX = 0.5;
+let targetAimY = 0.5;
+let curAimX = 0.5;
+let curAimY = 0.5;
+let holding = false;
+let sleeping = false;
+let rafId = null;
+const send = (type, extra = {}) => parent.postMessage({type, ...extra}, location.origin);
+const fail = () => send('failed');
+window.addEventListener('error', event => {
+  if (player?.error) event.preventDefault();
+  fail();
+});
+window.addEventListener('unhandledrejection', fail);
+
+function release() {
+  if (rafId !== null) {
+    cancelAnimationFrame(rafId);
+    rafId = null;
+  }
+  if (!player) return;
+  const gl = player.context?.gl;
+  try { player.dispose(); }
+  finally {
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
+    player = null;
+    runtimeRef = null;
+    idleTrack = '';
+    aimXTrack = null;
+    aimYTrack = null;
+    aimActive = false;
+    targetAimX = curAimX = 0.5;
+    targetAimY = curAimY = 0.5;
+    holding = false;
+    sleeping = false;
+  }
+}
+
+function startSingleRafLoop() {
+  if (!player || sleeping || rafId !== null) return;
+  rafId = requestAnimationFrame(() => {
+    rafId = null;
+    if (!player || sleeping || player.disposed || player.error) return;
+    player.drawFrame(false);
+    startSingleRafLoop();
+  });
+}
+
+function sleepPlayer() {
+  sleeping = true;
+  if (rafId !== null) {
+    cancelAnimationFrame(rafId);
+    rafId = null;
+  }
+  if (player) {
+    player.pause();
+    player.stopRequestAnimationFrame = true;
+  }
+}
+
+function wakePlayer(shouldPlay = true) {
+  if (!player) return;
+  player.stopRequestAnimationFrame = true;
+  if (shouldPlay) player.play();
+  else player.pause();
+  if (sleeping) {
+    sleeping = false;
+    player.time?.update?.();
+  }
+  startSingleRafLoop();
+}
+
+function clamp01(v) {
+  const n = Number(v);
+  return Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : 0.5;
+}
+
+function findTrack(name) {
+  if (!player || !name) return null;
+  const list = player.skeleton?.data?.animations || [];
+  const target = String(name).toLowerCase();
+  return list.find(a => a.name.toLowerCase() === target) || null;
+}
+
+function applyFixedViewport(vp) {
+  if (!player || !vp) return;
+  const x = Number(vp.x), y = Number(vp.y), width = Number(vp.width), height = Number(vp.height);
+  if (![x, y, width, height].every(Number.isFinite) || width <= 0 || height <= 0) return;
+  const padLeft = vp.padLeft ?? '3%';
+  const padRight = vp.padRight ?? '3%';
+  const padTop = vp.padTop ?? '6%';
+  const padBottom = vp.padBottom ?? '3%';
+  player.config.viewport = {
+    ...player.config.viewport,
+    x, y, width, height,
+    padLeft, padRight, padTop, padBottom,
+    transitionTime: 0,
+  };
+  player.previousViewport = null;
+  player.currentViewport = {
+    x, y, width, height,
+    padLeft: player.percentageToWorldUnit(width, padLeft),
+    padRight: player.percentageToWorldUnit(width, padRight),
+    padBottom: player.percentageToWorldUnit(height, padBottom),
+    padTop: player.percentageToWorldUnit(height, padTop),
+  };
+  player.viewportTransitionStart = 0;
+}
+
+function ensureAimTracks() {
+  if (!player?.animationState || !runtimeRef) return;
+  const state = player.animationState;
+  const blendAdd = runtimeRef.MixBlend?.add ?? 3;
+  if (aimXTrack) {
+    let e1 = state.getCurrent(1);
+    if (!e1 || e1.animation !== aimXTrack) {
+      e1 = state.setAnimation(1, aimXTrack.name, false);
+      e1.mixDuration = 0;
+      e1.timeScale = 0;
+      e1.mixBlend = blendAdd;
+    }
+    e1.trackTime = curAimX * aimXTrack.duration;
+    e1.animationLast = -1;
+  }
+  if (aimYTrack) {
+    let e2 = state.getCurrent(2);
+    if (!e2 || e2.animation !== aimYTrack) {
+      e2 = state.setAnimation(2, aimYTrack.name, false);
+      e2.mixDuration = 0;
+      e2.timeScale = 0;
+      e2.mixBlend = blendAdd;
+    }
+    e2.trackTime = curAimY * aimYTrack.duration;
+    e2.animationLast = -1;
+  }
+}
+
+function clearAimTracks() {
+  if (!player?.animationState) return;
+  player.animationState.clearTrack(1);
+  player.animationState.clearTrack(2);
+}
+
+function updateAimFrame(delta) {
+  if (!player?.animationState || !player?.skeleton || (!aimXTrack && !aimYTrack)) return;
+  const speed = aimActive ? 16 : 12;
+  const alpha = Math.min(1, Math.max(0.08, (delta || 0.016) * speed));
+  const goalX = aimActive ? targetAimX : 0.5;
+  const goalY = aimActive ? targetAimY : 0.5;
+  curAimX += (goalX - curAimX) * alpha;
+  curAimY += (goalY - curAimY) * alpha;
+
+  const hasAimOverlay = aimActive
+    || Math.abs(curAimX - 0.5) >= 0.004
+    || Math.abs(curAimY - 0.5) >= 0.004
+    || Boolean(player.animationState.getCurrent(1) || player.animationState.getCurrent(2));
+
+  if (hasAimOverlay && !player.paused) {
+    // SpinePlayer 默认不会每帧重置骨骼到 setup pose；叠加 MixBlend.add 轨道前必须重置，防止位移/形变逐帧累加爆裂
+    player.skeleton.setToSetupPose();
+  }
+
+  if (!aimActive && Math.abs(curAimX - 0.5) < 0.004 && Math.abs(curAimY - 0.5) < 0.004) {
+    curAimX = 0.5;
+    curAimY = 0.5;
+    clearAimTracks();
+    return;
+  }
+  ensureAimTracks();
+}
+
+function setAimTarget(data) {
+  if (typeof data.x === 'number') targetAimX = clamp01(data.x);
+  if (typeof data.y === 'number') targetAimY = clamp01(data.y);
+  if (typeof data.active === 'boolean') aimActive = data.active;
+  if (data.instant) {
+    curAimX = aimActive ? targetAimX : 0.5;
+    curAimY = aimActive ? targetAimY : 0.5;
+  }
+  if (aimActive && (aimXTrack || aimYTrack)) {
+    ensureAimTracks();
+  }
+}
+
+function playSequence(steps = []) {
+  if (!player?.animationState || !Array.isArray(steps) || !steps.length) return;
+  const resolved = [];
+  for (const step of steps) {
+    const t = findTrack(step?.name);
+    if (t) resolved.push({track: t, loop: Boolean(step.loop), mix: step.mix});
+  }
+  if (!resolved.length) return;
+  wakePlayer(true);
+  const state = player.animationState;
+  resolved.forEach((item, idx) => {
+    if (idx === 0) {
+      const entry = state.setAnimation(0, item.track.name, item.loop);
+      if (typeof item.mix === 'number') {
+        entry.mixDuration = item.mix;
+      }
+      return;
+    }
+    const prev = resolved[idx - 1];
+    const mix = typeof item.mix === 'number'
+      ? item.mix
+      : state.data.getMix(prev.track, item.track);
+    const delay = Math.max(0, (prev.track.duration || 0) - mix);
+    const entry = state.addAnimation(0, item.track.name, item.loop, delay);
+    if (typeof item.mix === 'number') {
+      entry.mixDuration = item.mix;
+    }
+  });
+}
+
+function playOneShot(name) {
+  if (!player || !player.animationState) return;
+  const t = findTrack(name);
+  if (!t) return;
+  holding = false;
+  player.play();
+  const state = player.animationState;
+  state.setAnimation(0, t.name, false);
+  if (idleTrack) state.addAnimation(0, idleTrack, true, 0);
+  send('action', {animation: t.name, mode: 'once'});
+}
+
+function startHold(name) {
+  if (!player || !player.animationState) return;
+  const t = findTrack(name);
+  if (!t) return;
+  holding = true;
+  player.play();
+  player.animationState.setAnimation(0, t.name, true);
+  send('action', {animation: t.name, mode: 'hold'});
+}
+
+function endHold() {
+  if (!player || !player.animationState || !holding) return;
+  holding = false;
+  if (idleTrack) {
+    player.animationState.setAnimation(0, idleTrack, true);
+  }
+  send('action', {animation: idleTrack, mode: 'idle'});
+}
+
+window.addEventListener('pagehide', release);
+window.addEventListener('message', ({source, origin, data}) => {
+  if (source !== parent || origin !== location.origin || !data) return;
+  if (data.type === 'load') {
+    const {skelUrl, atlasUrl, spineVersion, pose} = data.meta;
+    if (!['4.0','4.1'].includes(spineVersion) || player) return fail();
+    const script = document.createElement('script');
+    script.src = '/vendor/spine/spine-player-' + spineVersion + '.js';
+    script.onerror = fail;
+    script.onload = () => {
+      const runtime = spineVersion === '4.1' ? window.spine41 : window.spine;
+      runtimeRef = runtime;
+      player = new runtime.SpinePlayer('player', {
+        skelUrl, atlasUrl, alpha:true, backgroundColor:'#00000000',
+        showControls:false, showLoading:false, premultipliedAlpha:true, preserveDrawingBuffer:true,
+        viewport:{padTop:'2%', padBottom:'2%', padLeft:'2%', padRight:'2%', transitionTime:0},
+        frame(_p, delta) {
+          updateAimFrame(delta);
+        },
+        success(p) {
+          p.canvas.addEventListener('webglcontextlost', fail, {once:true});
+          if (p.animationState?.data) p.animationState.data.defaultMix = 0.14;
+          const tracks = p.skeleton.data.animations || [];
+          const preferred = pose === 'idle' ? 'idle' : pose + '_idle';
+          const track = tracks.find(a => a.name.toLowerCase() === preferred)
+            || tracks.find(a => a.name.toLowerCase() === 'idle') || tracks[0];
+          if (!track) return fail();
+          idleTrack = track.name;
+          aimXTrack = tracks.find(a => a.name.toLowerCase() === 'aim_x') || null;
+          aimYTrack = tracks.find(a => a.name.toLowerCase() === 'aim_y') || null;
+          const baseBounds = {};
+          p.calculateAnimationViewport(track, baseBounds);
+          applyFixedViewport({
+            x: baseBounds.x,
+            y: baseBounds.y,
+            width: baseBounds.width,
+            height: baseBounds.height,
+            padLeft: '2%',
+            padRight: '2%',
+            padTop: '2%',
+            padBottom: '2%',
+          });
+          p.setAnimation(track.name, true);
+          p.play();
+          // 接管为单一外部 RAF 循环，彻底杜绝同帧 sleep/wake 产生重复 RAF
+          p.stopRequestAnimationFrame = true;
+          sleeping = false;
+          p.drawFrame(false);
+          startSingleRafLoop();
+          const animations = tracks.map(a => a.name);
+          const durations = Object.fromEntries(tracks.map(a => [a.name.toLowerCase(), a.duration || 0]));
+          requestAnimationFrame(() => send('playing', {
+            animation: track.name,
+            animations,
+            durations,
+            bounds: {
+              x: baseBounds.x,
+              y: baseBounds.y,
+              width: baseBounds.width,
+              height: baseBounds.height,
+            },
+            hasAimControl: Boolean(aimXTrack || aimYTrack),
+          }));
+        },
+        error:fail
+      });
+    };
+    document.head.append(script);
+  } else if (player) {
+    if (data.type === 'pause') player.pause();
+    if (data.type === 'play') wakePlayer(true);
+    if (data.type === 'sleep') sleepPlayer();
+    if (data.type === 'wake') wakePlayer(data.play !== false);
+    if (data.type === 'setViewport') applyFixedViewport(data.viewport);
+    if (data.type === 'sequence') {
+      if (typeof data.aimActive === 'boolean' || typeof data.aimX === 'number' || typeof data.aimY === 'number') {
+        setAimTarget({active: data.aimActive, x: data.aimX, y: data.aimY, instant: data.aimInstant});
+      }
+      playSequence(data.steps);
+    }
+    if (data.type === 'aimTarget') setAimTarget(data);
+    if (data.type === 'trigger') {
+      wakePlayer(true);
+      playOneShot(data.name);
+    }
+    if (data.type === 'holdStart') {
+      wakePlayer(true);
+      startHold(data.name);
+    }
+    if (data.type === 'holdEnd') endHold();
+    if (data.type === 'capture') {
+      player.pause();
+      if (sleeping) {
+        player.drawFrame(false);
+      }
+      player.canvas.toBlob(blob => blob ? send('frame', {blob}) : fail(), 'image/png');
+    }
+  }
+});
+send('ready');
+</script>
+</html>

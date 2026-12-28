@@ -1,0 +1,19 @@
+{
+  "name": "妮姬双服配队终端 · 胜利女神截图配队助手",
+  "short_name": "妮姬配队终端",
+  "description": "支持《胜利女神：新的希望》国服与国际服双服截图识图、Box 管理与六大玩法硬规则配队终端。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1019",
+  "theme_color": "#0B1019",
+  "orientation": "portrait-primary",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23E6C58D'/%3E%3Cpath d='M48 136V56h22l38 48V56h22v80h-22L70 88v48H48z' fill='%23241A0E'/%3E%3Ccircle cx='144' cy='52' r='12' fill='%23241A0E'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

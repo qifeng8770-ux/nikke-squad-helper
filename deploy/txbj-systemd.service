@@ -1,0 +1,29 @@
+[Unit]
+Description=NIKKE Squad Helper (Node 22 Production Service)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/nikke-squad-helper
+CacheDirectory=nikke-squad-helper
+CacheDirectoryMode=0750
+EnvironmentFile=-/opt/nikke-squad-helper/.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/env HOST=127.0.0.1 PORT=3880 /usr/bin/node /opt/nikke-squad-helper/server/index.js
+Restart=always
+RestartSec=5
+MemoryHigh=380M
+MemoryMax=512M
+CPUQuota=150%
+LimitNOFILE=4096
+NoNewPrivileges=true
+PrivateTmp=true
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=nikke-helper
+
+[Install]
+WantedBy=multi-user.target
