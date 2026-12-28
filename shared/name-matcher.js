@@ -9,7 +9,7 @@
 
 import { NIKKE_ROSTER } from './nikke-roster.js';
 
-/** 常见繁体字 -> 简体字映射（兼容国际服繁中截图 OCR） */
+/** 常见繁体字 -> 简体字映射（全面覆盖国际服繁中截图 OCR 常用字） */
 const TRAD_TO_SIMP = {
   麗: '丽', 紅: '红', 蓮: '莲', 樂: '乐', 絲: '丝', 亞: '亚', 蘭: '兰', 兒: '儿',
   諾: '诺', 爾: '尔', 魯: '鲁', 麥: '麦', 愛: '爱', 長: '长', 髮: '发', 餅: '饼',
@@ -20,7 +20,30 @@ const TRAD_TO_SIMP = {
   寶: '宝', 蘿: '萝', 龍: '龙', 驚: '惊', 蹟: '迹', 衝: '冲', 擊: '击', 潔: '洁',
   鐘: '钟', 鳴: '鸣', 絨: '绒', 綾: '绫', 霧: '雾', 鴉: '鸦', 劍: '剑', 國: '国',
   戰: '战', 護: '护', 雙: '双', 陰: '阴', 陽: '阳', 稱: '称', 暫: '暂', 禮: '礼',
-  購: '购', 夥: '伙', 傑: '杰', 納: '纳'
+  購: '购', 夥: '伙', 傑: '杰', 納: '纳', 馬: '马', 倫: '伦', 賽: '赛', 羈: '羁',
+  盜: '盗', 壓: '压', 彈: '弹', 熱: '热', 燒: '烧', 電: '电', 風: '风', 鐵: '铁',
+  貓: '猫', 獵: '猎', 槍: '枪', 砲: '炮', 機: '机', 醫: '医', 夢: '梦', 歡: '欢',
+  輝: '辉', 綠: '绿', 黃: '黄', 雲: '云', 靈: '灵', 獨: '独', 獸: '兽', 絕: '绝',
+  溫: '温', 飾: '饰', 畫: '画', 鏡: '镜', 燈: '灯', 煙: '烟', 島: '岛', 園: '园',
+  衛: '卫', 隊: '队', 員: '员', 師: '师', 騎: '骑', 俠: '侠', 賊: '贼', 婦: '妇',
+  媽: '妈', 孫: '孙', 爺: '爷', 親: '亲', 侶: '侣', 戀: '恋', 傷: '伤', 淚: '泪',
+  懼: '惧', 亂: '乱', 靜: '静', 寧: '宁', 穩: '稳', 順: '顺', 榮: '荣', 譽: '誉',
+  嚴: '严', 莊: '庄', 肅: '肃', 誠: '诚', 實: '实', 虛: '虚', 偽: '伪', 惡: '恶',
+  殘: '残', 驕: '骄', 艷: '艳', 嬌: '娇', 軟: '软', 凍: '冻', 濕: '湿', 髒: '脏',
+  雜: '杂', 簡: '简', 單: '单', 複: '复', 對: '对', 隻: '只', 個: '个', 條: '条',
+  張: '张', 塊: '块', 顆: '颗', 組: '组', 場: '场', 詞: '词', 詩: '诗', 書: '书',
+  飛: '飞', 躍: '跃', 動: '动', 處: '处', 滅: '灭', 興: '兴', 勝: '胜', 負: '负',
+  贏: '赢', 輸: '输', 業: '业', 績: '绩', 勞: '劳', 辦: '办', 導: '导', 領: '领',
+  統: '统', 帥: '帅', 將: '将', 軍: '军', 營: '营', 壘: '垒', 陣: '阵', 鋒: '锋',
+  艦: '舰', 車: '车', 輛: '辆', 鑽: '钻', 礦: '矿', 鋼: '钢', 銅: '铜', 鎮: '镇',
+  鄉: '乡', 曉: '晓', 確: '确', 準: '准', 備: '备', 結: '结', 終: '终', 啟: '启',
+  閉: '闭', 進: '进', 關: '关', 開: '开', 遠: '远', 邊: '边', 內: '内', 後: '后',
+  東: '东', 聲: '声', 響: '响', 氣: '气', 態: '态', 體: '体', 線: '线', 點: '点',
+  間: '间', 時: '时', 來: '来', 從: '从', 與: '与', 為: '为', 無: '无', 蒼: '苍',
+  嵐: '岚', 鈴: '铃', 凜: '凛', 緋: '绯', 楓: '枫', 薔: '蔷', 綺: '绮', 繪: '绘',
+  織: '织', 縛: '缚', 縫: '缝', 縮: '缩', 總: '总', 繼: '继', 續: '续', 紀: '纪',
+  紙: '纸', 紋: '纹', 細: '细', 經: '经', 綁: '绑', 綜: '综', 網: '网', 緊: '紧',
+  緒: '绪', 練: '练', 繞: '绕', 絢: '绚', 馴: '驯'
 };
 
 /** 常见普通 SR 妮姬基础名：绝不允许误映射到 SSR */
@@ -393,8 +416,8 @@ function resolveSingleName(rawName, features, index) {
     if (contradictions > 0) {
       const crossed = crossDisambiguateWithFeatures(norm, features, null, index);
       if (crossed) return crossed;
-      // 严重冲突拦截：提供 >= 2 项视觉特征且 >= 2 项均与该角色冲突且无唯一消歧候选 -> 绝不返回 confidence: 1.0
-      if (featCount >= 2 && contradictions >= 2) {
+      // 严重冲突拦截：仅在提供全部 3 项视觉特征且 3 项全部矛盾且无唯一消歧候选时拦截，避免轻量模型猜错 1~2 个小图标误杀准确角色名
+      if (featCount >= 3 && contradictions >= 3) {
         return { conflict: true, reason: '视觉特征冲突' };
       }
       return { nikke: exactNikke, matchType: 'exact', confidence: 0.85 };
@@ -409,7 +432,7 @@ function resolveSingleName(rawName, features, index) {
     if (contradictions > 0) {
       const crossed = crossDisambiguateWithFeatures(norm, features, null, index);
       if (crossed) return crossed;
-      if (featCount >= 2 && contradictions >= 2) {
+      if (featCount >= 3 && contradictions >= 3) {
         return { conflict: true, reason: '视觉特征冲突' };
       }
       return { nikke: aliasNikke, matchType: 'alias', confidence: 0.82 };
@@ -449,7 +472,7 @@ function resolveSingleName(rawName, features, index) {
     if (!inputHasVariantMarker && isVariant && !norm.includes(key)) continue;
 
     const contradictions = countFeatureContradictions(nikke, features);
-    if (featCount >= 2 && contradictions >= 2) continue;
+    if (featCount >= 3 && contradictions >= 3) continue;
 
     let score = 0;
     if (norm.includes(key)) {
@@ -489,7 +512,7 @@ function resolveSingleName(rawName, features, index) {
     if (!inputHasVariantMarker && isVariant && key.length - norm.length >= 2) continue;
 
     const contradictions = countFeatureContradictions(nikke, features);
-    if (featCount >= 2 && contradictions >= 2) continue;
+    if (featCount >= 3 && contradictions >= 3) continue;
 
     const maxLen = Math.max(norm.length, key.length);
     if (Math.abs(norm.length - key.length) > Math.max(2, Math.floor(maxLen * 0.35))) continue;

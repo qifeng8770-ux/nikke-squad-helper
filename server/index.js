@@ -588,8 +588,10 @@ export function createApp(options = {}) {
 
       console.log(
         `[recognize] server=${server} acc=${accuracy} imgs=${files.length} slices=${totalSliceCount} failed=${totalFailedSlices} raw=${allRawItems.length} matched=${matchResult.matched.length} unmatched=${matchResult.unmatched.length} model=${resolvedModel} ms=${elapsedMs}${
-          allSliceWarnings.length > 0 ? ` warn="${allSliceWarnings[0].slice(0, 80)}"` : ''
-        }`,
+          matchResult.unmatched.length > 0
+            ? ` unmatchedSample="${matchResult.unmatched.slice(0, 8).join('|').slice(0, 120)}"`
+            : ''
+        }${allSliceWarnings.length > 0 ? ` warn="${allSliceWarnings[0].slice(0, 80)}"` : ''}`,
       );
 
       return res.json({

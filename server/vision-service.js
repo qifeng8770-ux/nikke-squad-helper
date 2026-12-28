@@ -483,6 +483,25 @@ export function buildVisionPrompt(server = 'cn', _options = {}) {
   ].join('\n');
 }
 
+/**
+ * 为轻量 9B 视觉模型（glm-4v-flash）构造极简高召回纯名称 OCR Prompt：
+ * 专注逐格抄录每张妮姬卡片底部的真实文字，不让小模型瞎猜 14px 小角标，避免 JSON 变形、1024 截断与角标冲突误杀。
+ */
+function buildLiteVisionPrompt(server = 'cn') {
+  const serverTitle = server === 'global' ? '国际服（NIKKE，常见繁体中文或英文名）' : '国服（胜利女神：新的希望）';
+  return [
+    `请逐行（从上到下、从左到右）抄录这张《胜利女神：妮姬》${serverTitle}角色列表截图中，每一张妮姬头像卡片底部显示的角色名称文字。`,
+    '重要要求：',
+    '1. 忽略顶部导航栏、筛选/排序按钮、战力数字和等级数字，只抄录每张角色卡片下方的名字（即使名字被截断或带冒号副标题，也原样抄录）。',
+    '2. 仅输出一个单行 JSON 字符串数组，不要换行、不要解释、不要 Markdown 代码块。示例：["拉毗：小红帽","红莲：暗影","皇冠","灰姑娘"]',
+    '3. 若图片中没有任何角色卡片，严格输出 []。严禁编造图中没有的角色。',
+  ].join('\n');
+}
+
+function isLiteVisionModel(config) {
+  return config?.provider === 'zhipu' && /^glm-4v-flash$/i.test(String(config?.model || '').trim());
+}
+
 function normalizeBurstField(val) {
   if (val === null || val === undefined || val === '') return null;
   if (val === 1 || val === 2 || val === 3) return val;
@@ -642,30 +661,32 @@ export function extractNikkeJsonDetailed(text) {
   }
 
   for (const candidate of candidates) {
-    try {
-      const parsed = JSON.parse(candidate);
-      if (Array.isArray(parsed)) {
-        const items = parsed.map(normalizeExtractedItem).filter(Boolean);
-        if (parsed.length > 0 && items.length === 0) {
-          return { items: [], parseValid: false };
-        }
-        return { items, parseValid: true };
-      }
-      if (parsed && typeof parsed === 'object') {
-        const nested =
-          parsed.items || parsed.characters || parsed.nikkes || parsed.results || parsed.data;
-        if (Array.isArray(nested)) {
-          const items = nested.map(normalizeExtractedItem).filter(Boolean);
-          if (nested.length > 0 && items.length === 0) {
+    for (const attemptText of [candidate, candidate.replace(/,\s*([\]}])/g, '$1')]) {
+      try {
+        const parsed = JSON.parse(attemptText);
+        if (Array.isArray(parsed)) {
+          const items = parsed.map(normalizeExtractedItem).filter(Boolean);
+          if (parsed.length > 0 && items.length === 0) {
             return { items: [], parseValid: false };
           }
           return { items, parseValid: true };
         }
-        const single = normalizeExtractedItem(parsed);
-        if (single) return { items: [single], parseValid: true };
+        if (parsed && typeof parsed === 'object') {
+          const nested =
+            parsed.items || parsed.characters || parsed.nikkes || parsed.results || parsed.data;
+          if (Array.isArray(nested)) {
+            const items = nested.map(normalizeExtractedItem).filter(Boolean);
+            if (nested.length > 0 && items.length === 0) {
+              return { items: [], parseValid: false };
+            }
+            return { items, parseValid: true };
+          }
+          const single = normalizeExtractedItem(parsed);
+          if (single) return { items: [single], parseValid: true };
+        }
+      } catch {
+        // 继续尝试下一个候选或残缺提取
       }
-    } catch {
-      // 继续尝试下一个候选或残缺提取
     }
   }
 
@@ -679,6 +700,18 @@ export function extractNikkeJsonDetailed(text) {
       if (normalized) recovered.push(normalized);
     } catch {
       // 忽略损坏片段
+    }
+  }
+  // 截断的纯字符串数组恢复（例如 ["皇冠","红莲：暗影","未完）
+  if (recovered.length === 0 && firstBracket !== -1) {
+    const afterBracket = trimmed.slice(firstBracket);
+    if (/^\[\s*"/.test(afterBracket)) {
+      const strRegex = /"([^"\\\r\n]{1,40})"/g;
+      let sm;
+      while ((sm = strRegex.exec(afterBracket)) !== null) {
+        const normalized = normalizeExtractedItem(sm[1]);
+        if (normalized) recovered.push(normalized);
+      }
     }
   }
   return { items: recovered, parseValid: false };
@@ -972,9 +1005,46 @@ async function invokeVisionOnce({
   });
 }
 
+async function invokeVisionWithInvalidRetry({
+  slice,
+  prompt,
+  config,
+  fetchImpl,
+  timeoutMs,
+  retryBaseMs,
+  retry429DelaysMs,
+}) {
+  try {
+    return await invokeVisionOnce({
+      slice,
+      prompt,
+      config,
+      fetchImpl,
+      timeoutMs,
+      retryBaseMs,
+      retry429DelaysMs,
+    });
+  } catch (err) {
+    // 顶部切片偶发返回非 JSON 文本时自动补重试 1 次（仅对真实默认网络或可恢复格式异常）
+    if (err?.code === 'VISION_INVALID_RESPONSE' && fetchImpl === globalThis.fetch) {
+      return invokeVisionOnce({
+        slice,
+        prompt,
+        config,
+        fetchImpl,
+        timeoutMs,
+        retryBaseMs,
+        retry429DelaysMs,
+      });
+    }
+    throw err;
+  }
+}
+
 async function callSingleSliceVision({
   slice,
   prompt,
+  litePrompt = null,
   config,
   env,
   semaphore,
@@ -984,14 +1054,16 @@ async function callSingleSliceVision({
   retry429DelaysMs,
 }) {
   const gate = semaphore || getProviderSemaphore(config.provider, env);
+  const pickPrompt = (cfg) => (litePrompt && isLiteVisionModel(cfg) ? litePrompt : prompt);
+
   return gate.run(async () => {
     const hasFallback = Boolean(config?.fallbackModel && config.fallbackModel !== config.model);
     // 若高精度主模型近期刚返回过载/不可用，5 分钟内直接走备用模型避免每切片白等
     if (hasFallback && isPrimaryModelCooledDown(config, fetchImpl)) {
       const fallbackCfg = { ...config, model: config.fallbackModel, fallbackModel: null };
-      const { items, parseValid } = await invokeVisionOnce({
+      const { items, parseValid } = await invokeVisionWithInvalidRetry({
         slice,
-        prompt,
+        prompt: pickPrompt(fallbackCfg),
         config: fallbackCfg,
         fetchImpl,
         timeoutMs,
@@ -1007,9 +1079,9 @@ async function callSingleSliceVision({
     }
 
     try {
-      const { items, parseValid } = await invokeVisionOnce({
+      const { items, parseValid } = await invokeVisionWithInvalidRetry({
         slice,
-        prompt,
+        prompt: pickPrompt(config),
         config,
         fetchImpl,
         timeoutMs,
@@ -1024,9 +1096,9 @@ async function callSingleSliceVision({
           markPrimaryModelCooldown(config, fetchImpl);
         }
         const fallbackCfg = { ...config, model: config.fallbackModel, fallbackModel: null };
-        const { items, parseValid } = await invokeVisionOnce({
+        const { items, parseValid } = await invokeVisionWithInvalidRetry({
           slice,
-          prompt,
+          prompt: pickPrompt(fallbackCfg),
           config: fallbackCfg,
           fetchImpl,
           timeoutMs,
@@ -1135,6 +1207,7 @@ export async function recognizeSlices({
   retry429DelaysMs = [1200, 2500],
 }) {
   const prompt = buildVisionPrompt(server, { rosterOverride });
+  const litePrompt = buildLiteVisionPrompt(server);
   let effectiveModel = config.model;
 
   const outcomes = await runWithConcurrency(slices, concurrency, async (slice) => {
@@ -1142,6 +1215,7 @@ export async function recognizeSlices({
       const res = await callSingleSliceVision({
         slice,
         prompt,
+        litePrompt,
         config,
         env,
         semaphore,
@@ -1210,6 +1284,7 @@ export async function recognizeSlicesWithFallback({
   }
 
   const prompt = buildVisionPrompt(server, { rosterOverride });
+  const litePrompt = buildLiteVisionPrompt(server);
   const outcomes = new Array(slices.length).fill(null);
   let pendingIndices = slices.map((_, idx) => idx);
   const providersUsed = [];
@@ -1223,6 +1298,7 @@ export async function recognizeSlicesWithFallback({
         const res = await callSingleSliceVision({
           slice: slices[slicePos],
           prompt,
+          litePrompt,
           config: candidate,
           env,
           fetchImpl,
