@@ -87,8 +87,9 @@ function writeJsonAtomic(filePath, payload) {
   fs.renameSync(tmpPath, filePath);
 }
 
-function todayIsoDate() {
-  return new Date().toISOString().slice(0, 10);
+function todayIsoDate(now = new Date()) {
+  // 统一按北京时间（UTC+8）输出 YYYY-MM-DD，避免 05:30 定时同步落在前一天 UTC 日期
+  return new Date(now.getTime() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
 }
 
 function stripHtmlToText(html, maxLen = 6000) {

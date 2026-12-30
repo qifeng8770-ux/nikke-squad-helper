@@ -1,9 +1,7 @@
 name: Sync Global NIKKE Intel
 
 on:
-  schedule:
-    # 每天北京时间 10:30（UTC 02:30）自动追踪国际服最新活动、上新妮姬与礼包码
-    - cron: '30 2 * * *'
+  # 腾讯云单机 cron 已直接同步国服与国际服，关闭 GitHub 每日定时空跑，仅保留手动触发
   workflow_dispatch:
 
 permissions:
